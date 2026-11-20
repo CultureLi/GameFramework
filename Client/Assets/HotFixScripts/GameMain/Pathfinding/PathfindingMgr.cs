@@ -312,7 +312,7 @@ namespace GameMain
                     return areas[i].AreaName;
             }
 
-            var streaming = Object.FindObjectOfType<WorldChunkStreaming>();
+            var streaming = Object.FindObjectOfType<TerrainChunkStreaming>();
             if (streaming != null && !string.IsNullOrEmpty(streaming.sceneName))
                 return streaming.sceneName;
 

@@ -69,7 +69,7 @@ namespace GameMain
         [Tooltip("Inbound（内切）：可见地面始终留在地图内 —— 开放世界常规模式。Exbound（外切）：整张地图始终留在可见地面内 —— 用于把地图完整框进屏幕。")]
         public CameraBoundType boundType = CameraBoundType.Inbound;
         [Tooltip("填了这一项，就忽略 mapMinXZ / mapMaxXZ，改由地块流式加载组件推导边界（gridOriginXZ + gridSize * blockSize）。")]
-        public WorldChunkStreaming boundsSource;
+        public TerrainChunkStreaming boundsSource;
         [Tooltip("地图矩形的最小角（XZ）。")]
         public Vector2 mapMinXZ = new Vector2(0f, 0f);
         [Tooltip("地图矩形的最大角（XZ）。")]

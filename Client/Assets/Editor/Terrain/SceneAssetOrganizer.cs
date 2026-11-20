@@ -18,7 +18,7 @@ namespace GameFramework.EditorTools.TerrainGen
     /// <item>Material  → <c>Assets/Arts/Map/&lt;场景名&gt;/Material</c></item>
     /// <item>Texture   → <c>Assets/Arts/Map/&lt;场景名&gt;/Texture</c></item>
     /// <item>Shader    → <c>Assets/Arts/Shader/&lt;场景名&gt;</c>（不放在 Map 下）</item>
-    /// <item>地块预制体 → <c>Assets/Arts/Map/&lt;场景名&gt;/Chunk/&lt;块名&gt;.prefab</c>（平铺，和 WorldChunkStreaming 的加载路径一致）</item>
+    /// <item>地块预制体 → <c>Assets/Arts/Map/&lt;场景名&gt;/Chunk/&lt;块名&gt;.prefab</c>（平铺，和 TerrainChunkStreaming 的加载路径一致）</item>
     /// </list>
     ///
     /// 用法：
@@ -424,7 +424,7 @@ namespace GameFramework.EditorTools.TerrainGen
 
                     // 提到预览场景的根上，世界坐标保持不变：TerrainToMesh 已经把每块的世界坐标
                     // 烘进了 localPosition，容器和根又都是单位变换，所以存出来的预制体
-                    // 根节点就带着正确的位置，和 WorldChunkStreaming 里 forcePositionByIndex=false 的约定一致。
+                    // 根节点就带着正确的位置，和 TerrainChunkStreaming 里 forcePositionByIndex=false 的约定一致。
                     string chunkAssetPath = plan.ChunkRoot + "/" + chunkName + ".prefab";
                     chunk.SetParent(null, true);
 

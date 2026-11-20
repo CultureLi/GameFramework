@@ -27,7 +27,7 @@ namespace GameMain
         public float heightOffset = 0f;
         public LayerMask groundMask = ~0;
 
-        private WorldChunkStreaming _chunkStreaming;
+        private TerrainChunkStreaming _chunkStreaming;
         private BuildingData _buildingData;
         private DecorateData _decorateData;
         private ResourceData _resourceData;
@@ -49,7 +49,7 @@ namespace GameMain
         private bool _built;
         private bool _destroyed;
 
-        public void Initialize(WorldChunkStreaming chunkStreaming, BuildingData buildingData,
+        public void Initialize(TerrainChunkStreaming chunkStreaming, BuildingData buildingData,
             DecorateData decorateData, ResourceData resourceData, ObstacleData obstacleData)
         {
             _chunkStreaming = chunkStreaming;
@@ -276,7 +276,7 @@ namespace GameMain
         }
 
         /// <summary>
-        /// 复用 WorldChunkStreaming / WorldCameraController 已经算好的相机地面投射框。
+        /// 复用 TerrainChunkStreaming / WorldCameraController 已经算好的相机地面投射框。
         /// </summary>
         private bool TryGetFootprintRect(out Rect rect)
         {

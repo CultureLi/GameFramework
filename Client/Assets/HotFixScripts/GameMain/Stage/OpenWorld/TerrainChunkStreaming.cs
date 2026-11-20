@@ -1,5 +1,7 @@
+using System.Collections;
 using System.Collections.Generic;
 using Framework;
+using GameEntry;
 using UnityEngine;
 
 namespace GameMain
@@ -15,7 +17,7 @@ namespace GameMain
     /// 加载区域和地块网格都是轴对齐的，所以「要哪些块」退化成一段纯下标范围，不必逐块求交。
     /// 区域大小仍会自动跟着相机高度、俯角、视场角和宽高比变化，因为覆盖范围本来就由这几项决定。
     /// </summary>
-    public class WorldChunkStreaming : MonoBehaviour
+    public class TerrainChunkStreaming : MonoBehaviour
     {
         [Header("相机")]
         public Camera targetCamera;
@@ -92,6 +94,8 @@ namespace GameMain
 
         /// <summary>地块预制体的内存池。</summary>
         PrefabObjectPool _pool;
+        /// <summary>池是否仍然可用；OnDisable 的延后回收会晚一帧执行，需要靠它判断池是否已销毁。</summary>
+        bool _poolAlive;
         /// <summary>覆盖范围的来源：相机上的 <see cref="WorldCameraController"/>，可能为空。</summary>
         WorldCameraController _footprintSource;
         /// <summary>已经加载完成的地块。</summary>
@@ -132,6 +136,7 @@ namespace GameMain
         void Start()
         {
             _pool = PrefabObjectPool.Create(poolName, poolCapacity, poolExpireTime);
+            _poolAlive = _pool != null;
         }
 
         private void OnEnable()
@@ -153,28 +158,59 @@ namespace GameMain
             if (FrameworkMgr.ShutdownType == EShutdownType.Shutdown)
                 return;
 
-            UnloadAll();
+            DeferredUnloadAll();
         }
 
-        /// <summary>把当前已经加载的地块全部还回池里。</summary>
-        void UnloadAll()
+        /// <summary>
+        /// 把当前已经加载的地块全部还回池里。
+        ///
+        /// 注意不能在本帧直接还池：OnDisable 是在 Unity 停用父节点（区域节点）的过程中调用的，
+        /// 此时给地块改父级会报
+        /// "Cannot set the parent ... while activating or deactivating the parent GameObject"。
+        /// 这里把地块先摘出来，下一帧再交给对象池。
+        /// </summary>
+        void DeferredUnloadAll()
         {
-            if (_pool == null)
-            {
-                _loaded.Clear();
+            if (_loaded.Count == 0)
                 return;
-            }
 
+            var chunks = new List<GameObject>(_loaded.Count);
             foreach (var pair in _loaded)
-            {
-                if (pair.Value == null)
-                    continue;
-
-                try { _pool.UnSpawn(pair.Value); }
-                catch { /* 池比我们先销毁 —— 忽略 */ }
-            }
+                if (pair.Value != null)
+                    chunks.Add(pair.Value);
 
             _loaded.Clear();
+
+            if (chunks.Count == 0)
+                return;
+
+            var runner = FW.CoroutineRunner;
+            if (runner != null)
+                runner.StartCoroutine(UnSpawnNextFrame(chunks));
+            else
+                UnSpawnNow(chunks);
+        }
+
+        private IEnumerator UnSpawnNextFrame(List<GameObject> chunks)
+        {
+            yield return null;
+            UnSpawnNow(chunks);
+        }
+
+        void UnSpawnNow(List<GameObject> chunks)
+        {
+            if (_pool == null || !_poolAlive)
+                return;
+
+            for (int i = 0; i < chunks.Count; i++)
+            {
+                var go = chunks[i];
+                if (go == null)
+                    continue;
+
+                try { _pool.UnSpawn(go); }
+                catch { /* 池比我们先销毁 —— 忽略 */ }
+            }
         }
 
         void OnDestroy()
@@ -184,6 +220,7 @@ namespace GameMain
             // 关闭流程里干脆不走回池这一步 —— 交给 Unity/GC 处理。
             if (FrameworkMgr.ShutdownType == EShutdownType.Shutdown)
             {
+                _poolAlive = false;
                 _loaded.Clear();
                 _loading.Clear();
                 _pendingUnloadAt.Clear();
@@ -193,6 +230,7 @@ namespace GameMain
 
             // 正常的运行期销毁（比如卸载场景）：尽量把对象还回池里，
             // 但万一池的状态意外已经没了，就把无害的异常吞掉。
+            _poolAlive = false;
             if (_pool != null)
             {
                 foreach (var kv in _loaded)

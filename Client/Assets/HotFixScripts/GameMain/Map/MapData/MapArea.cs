@@ -5,7 +5,7 @@ namespace GameMain
     /// <summary>
     /// Main 场景中的一个地图区域节点（内城 Midgard / 世界地图 OpenWorld）。
     ///
-    /// 区域节点下面挂自己的 <see cref="WorldChunkStreaming"/>，由 <see cref="MapDataMgr"/>
+    /// 区域节点下面挂自己的 <see cref="TerrainChunkStreaming"/>，由 <see cref="MapDataMgr"/>
     /// 按需激活并加载对应 &lt;AreaName&gt; 目录下的地图数据。切换时只是显示/隐藏这些节点，
     /// 不做真正的场景切换。
     /// </summary>
@@ -19,7 +19,7 @@ namespace GameMain
         public string areaName = MidgardName;
 
         [Tooltip("该区域的地块流式加载组件；留空时自动从子节点查找。")]
-        public WorldChunkStreaming chunkStreaming;
+        public TerrainChunkStreaming chunkStreaming;
 
         [Tooltip("切换到该区域时相机注视的地面位置（XZ）。")]
         public Vector2 cameraFocus = new Vector2(500f, 500f);
@@ -44,12 +44,12 @@ namespace GameMain
             }
         }
 
-        public WorldChunkStreaming ChunkStreaming
+        public TerrainChunkStreaming ChunkStreaming
         {
             get
             {
                 if (chunkStreaming == null)
-                    chunkStreaming = GetComponentInChildren<WorldChunkStreaming>(true);
+                    chunkStreaming = GetComponentInChildren<TerrainChunkStreaming>(true);
 
                 return chunkStreaming;
             }
@@ -57,7 +57,7 @@ namespace GameMain
 
         private void Reset()
         {
-            chunkStreaming = GetComponentInChildren<WorldChunkStreaming>(true);
+            chunkStreaming = GetComponentInChildren<TerrainChunkStreaming>(true);
             areaName = name;
         }
     }

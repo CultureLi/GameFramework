@@ -12,7 +12,7 @@ namespace GameMain
     /// Main 场景的地图数据入口，管理 Midgard（内城）和 OpenWorld（世界地图）两个区域。
     ///
     /// 每个区域是 Main 场景里的一个根节点，挂着 <see cref="MapArea"/> 和自己的
-    /// <see cref="WorldChunkStreaming"/>。同一时刻只激活一个区域：
+    /// <see cref="TerrainChunkStreaming"/>。同一时刻只激活一个区域：
     ///   - 激活时按 &lt;区域名&gt; 从地址 Assets/AssetBundles/MapData/&lt;区域名&gt;/ 加载
     ///     Building / Decorate / Resource / Obstacle / BuildableArea 五个模块；
     ///   - 创建一个 MapDataStreaming（可建造区域再额外创建一个 BuildableAreaMgr），
@@ -25,7 +25,7 @@ namespace GameMain
         {
             public MapArea Area;
             public string Name;
-            public WorldChunkStreaming ChunkStreaming;
+            public TerrainChunkStreaming ChunkStreaming;
             public readonly List<AsyncOperationHandle> Handles = new List<AsyncOperationHandle>();
 
             public BuildingData Building;
@@ -180,11 +180,11 @@ namespace GameMain
                 _areas[name] = area;
             }
 
-            // 兼容没有 MapArea 的旧场景：直接给每个 WorldChunkStreaming 补一个区域节点。
+            // 兼容没有 MapArea 的旧场景：直接给每个 TerrainChunkStreaming 补一个区域节点。
             if (_areas.Count > 0)
                 return;
 
-            var streamings = Object.FindObjectsOfType<WorldChunkStreaming>(true);
+            var streamings = Object.FindObjectsOfType<TerrainChunkStreaming>(true);
             for (int i = 0; i < streamings.Length; i++)
             {
                 var streaming = streamings[i];

@@ -1,10 +1,3 @@
-内城需求整理：
-
-# v1:
-
-1. 现在有内城Midgard, 世界地图 OpenWorld，登录后，默认模式为内城，主界面上有按钮，点击后在内城、世界地图之间切换，点击响应函数在UIMain.SwitchScene中，这里不是真正的切换场景，而是在Main场景中，创建Midgard和OpenWorld的节点，来进行显示和隐藏，Midgard中的地块加载、mapData加载方式和OpenWorld一样
-2. 内城需要多导出一点数据，哪些地方可以手动放置建筑，
-   在场景上，需要添加一种放置类型：可建造区域, 不需要关联任何配置表，当放之后，画出一个绿色的矩形区域，导出的数据需要矩形的基础数据，在改区域移动、放置建筑，逻辑跟之前内城放置一样，你先做一版我看看
 
 ---
 
@@ -22,12 +15,14 @@ Main
 ├─ Directional Light
 ├─ EventSystem
 ├─ Midgard                     （MapArea，默认激活）
-│  └─ Midgard_ChunkStreaming   （WorldChunkStreaming，sceneName=Midgard，10×10 块，50m/块）
+│  └─ Midgard_ChunkStreaming   （TerrainChunkStreaming，sceneName=Midgard，10×10 块，50m/块）
 └─ OpenWorld                   （MapArea，默认隐藏）
-   └─ OpenWorld_ChunkStreaming （WorldChunkStreaming，sceneName=OpenWorld，10×10 块，100m/块）
+   └─ OpenWorld_ChunkStreaming （TerrainChunkStreaming，sceneName=OpenWorld，10×10 块，100m/块）
 ```
 
 - 区域节点上的 `MapArea` 记录区域名、地块流式组件、相机切换后的注视点与地图边界。
+- `TerrainChunkStreaming` 加载的 `MidgardTerrainData / OpenWorldTerrainData` 预制体实例都挂在各自的
+  ChunkStreaming 节点下（`parentSpawnedChunks = true`）。
 - 登录进入 Main 后，`MapDataMgr` 默认切到 `Midgard`（内城）。
 - 主界面按钮 `CompBtnRed_Switch`（文字「切换世界」）调用 `UIMain.SwitchScene` →
   `MapDataMgr.SwitchNextArea()`，在 Midgard / OpenWorld 之间来回切换。
@@ -35,14 +30,15 @@ Main
 ### 1.2 切换时发生的事（MapDataMgr）
 
 1. 隐藏当前区域节点并销毁它下面的 `MapDataStreaming` / `BuildableAreaMgr`，释放地图数据句柄；
-2. 激活目标区域节点，`WorldChunkStreaming` 重新按相机覆盖范围流式加载地块；
+2. 激活目标区域节点，`TerrainChunkStreaming` 重新按相机覆盖范围流式加载地块；
 3. 从 `Assets/AssetBundles/MapData/<区域名>/` 加载五个模块：
    `BuildingData`、`DecorateData`、`ResourceData`、`ObstacleData`、`BuildableAreaData`（缺失模块跳过）；
 4. 数据齐了以后在区域节点下创建 `MapDataStreaming`，按相机投射框创建/销毁地图实体；
 5. 单机模式通知 `PathfindingMgr` 换一份对应区域的 `navmesh.bytes`，玩家传送到新地图出生点；
 6. 相机边界和注视点换成该区域配置（Midgard 0~500，OpenWorld 0~1000）。
 
-> 地块流式加载节点被隐藏时会回收已加载地块（`WorldChunkStreaming.OnDisable`），切回来会重新加载；
+> 地块流式加载节点被隐藏时，已加载地块会在下一帧还回对象池
+> （避免在 Unity 停用父节点的过程中修改父级），切回来会重新加载；
 > 每个区域有独立的对象池（MidgardChunkPool / OpenWorldChunkPool）。
 
 ## 2. 可建造区域（BuildableArea）
@@ -128,7 +124,7 @@ RotationY   = 绕 Y 旋转
 |---|---|
 | 运行时 | `Map/MapData/MapArea.cs`、`MapDataMgr.cs`、`BuildableAreaData.cs`、`MapEntityCategory.cs` |
 | 运行时 | `Map/CityBuilding/BuildableAreaMarker.cs`、`BuildableArea.cs`、`BuildableAreaMgr.cs`、`CityBuilding.cs`、`CityBuildCtrl.cs` |
-| 运行时 | `Stage/OpenWorld/WorldChunkStreaming.cs`（区域隐藏时回收地块）、`Pathfinding/PathfindingMgr.cs`、`Pathfinding/LocalPlayerController.cs` |
+| 运行时 | `Stage/OpenWorld/TerrainChunkStreaming.cs`（区域隐藏时回收地块）、`Pathfinding/PathfindingMgr.cs`、`Pathfinding/LocalPlayerController.cs` |
 | 编辑器 | `Editor/MapEditor/MapEditorWindow.cs`、`MapDataExporter.cs`、`MapEditorUtils.cs` |
 | UI | `UI/Main/UIMain.cs`（「建造」下拉框）、`AssetBundles/UI/Main/UIMain.prefab`（「切换世界」按钮） |
 | 美术 | `Arts/Shader/Scene/BuildingPreview.shader`、`Arts/Map/MidGard/Material/BuildingPreview_Valid.mat`、`BuildingPreview_Invalid.mat` |

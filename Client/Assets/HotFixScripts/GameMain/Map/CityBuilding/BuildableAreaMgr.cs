@@ -30,7 +30,7 @@ namespace GameMain
         [Tooltip("挂上 CityBuildCtrl，配合主界面「建造」下拉框显示建筑预览并放置建筑。")]
         public bool enableBuildingPlacement = true;
 
-        private WorldChunkStreaming _chunkStreaming;
+        private TerrainChunkStreaming _chunkStreaming;
         private BuildableAreaData _data;
         private readonly List<BuildableArea> _areas = new List<BuildableArea>();
         private bool _built;
@@ -46,7 +46,7 @@ namespace GameMain
         /// <summary>建造控制器；主界面下拉框选中建筑后由它负责预览和放置。</summary>
         public CityBuildCtrl BuildCtrl { get; private set; }
 
-        public void Initialize(WorldChunkStreaming chunkStreaming, BuildableAreaData data)
+        public void Initialize(TerrainChunkStreaming chunkStreaming, BuildableAreaData data)
         {
             _chunkStreaming = chunkStreaming;
             _data = data;

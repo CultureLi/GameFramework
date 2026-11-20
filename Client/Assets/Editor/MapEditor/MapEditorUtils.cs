@@ -32,12 +32,12 @@ namespace MapEditor
         };
 
         /// <summary>
-        /// 地图名：优先用 Main 场景里 WorldChunkStreaming 配置的地块场景名（通常是 OpenWorld），
+        /// 地图名：优先用 Main 场景里 TerrainChunkStreaming 配置的地块场景名（通常是 OpenWorld），
         /// 这样作者场景和运行时都会读写同一个 MapData 目录。
         /// </summary>
         public static string GetMapName()
         {
-            var streaming = Object.FindObjectOfType<WorldChunkStreaming>();
+            var streaming = Object.FindObjectOfType<TerrainChunkStreaming>();
             if (streaming != null && !string.IsNullOrEmpty(streaming.sceneName))
                 return streaming.sceneName;
 
