@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using System.Collections.Generic;
 using cfg;
 using Framework;
@@ -55,10 +56,6 @@ namespace MapEditor
         private bool _exportResource = true;
         private bool _exportObstacle = true;
         private bool _exportBuildableArea = true;
-
-        /// <summary>导出目标：客户端（ScriptableObject）与服务端（二进制），可多选，默认全选。</summary>
-        private bool _exportClient = true;
-        private bool _exportServer = true;
 
         private ConfigMgr _configMgr;
         private TbMapBuildingCfg _buildingTable;
@@ -207,24 +204,14 @@ namespace MapEditor
             _exportAll = _exportBuilding && _exportDecorate && _exportResource && _exportObstacle &&
                          _exportBuildableArea;
 
-            EditorGUILayout.BeginHorizontal();
-            _exportClient = EditorGUILayout.ToggleLeft("客户端", _exportClient);
-            _exportServer = EditorGUILayout.ToggleLeft("服务端", _exportServer);
-            EditorGUILayout.EndHorizontal();
-
             MapExportModule modules = BuildModuleMask();
-            bool canExport = !_configError
-                             && modules != MapExportModule.None
-                             && (_exportClient || _exportServer);
+            bool canExport = !_configError && modules != MapExportModule.None;
 
             using (new EditorGUI.DisabledScope(!canExport))
             {
                 if (GUILayout.Button("导出数据"))
-                    Export(modules, _exportClient, _exportServer);
+                    Export(modules);
             }
-
-            if (!_exportClient && !_exportServer)
-                EditorGUILayout.HelpBox("至少勾选客户端或服务端。", MessageType.Warning);
 
             DrawSceneToolsSection();
 
@@ -232,7 +219,6 @@ namespace MapEditor
                 return;
 
             EditorGUILayout.HelpBox(
-                $"{(_lastExport.Client ? "客户端" : "")}{(_lastExport.Client && _lastExport.Server ? "+" : "")}{(_lastExport.Server ? "服务端" : "")}  " +
                 $"建筑 {_lastExport.BuildingCount}，装饰 {_lastExport.DecorateCount}，资源 {_lastExport.ResourceCount}，" +
                 $"障碍 {_lastExport.ObstacleCount}，可建造区域 {_lastExport.BuildableAreaCount}",
                 _lastExport.Success ? MessageType.Info : MessageType.Error);
@@ -598,12 +584,11 @@ namespace MapEditor
             return modules;
         }
 
-        private void Export(MapExportModule modules, bool exportClient, bool exportServer)
+        private void Export(MapExportModule modules)
         {
             // MapDataExporter.Export 内部已经做过 SaveAssets/Refresh，这里不再重复刷。
             _lastExport = MapDataExporter.Export(
-                _buildingTable, _resourceTable, _assetTable,
-                modules, exportClient, exportServer);
+                _buildingTable, _resourceTable, _assetTable, modules);
             SceneView.RepaintAll();
             Repaint();
         }

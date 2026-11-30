@@ -101,8 +101,7 @@ message GateStateReq {
 message GateStateSync {
   int32 gateId = 1;
   bool open = 2;
-  // 0=成功 1=关卡不存在 2=未登录
-  int32 code = 3;
+  GateResultCode code = 3;
   Vec3 center = 4;   // 关卡门世界中心
   Vec3 size = 5;     // 关卡门世界尺寸
   float rotationY = 6;
@@ -119,15 +118,13 @@ message GatePlayerInfo {
 }
 
 message GateInfoAck {
-  // 0=成功 1=关卡不存在 2=不是关卡 3=未登录
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
   uint64 ownerPlayerId = 3;
   bool isOwner = 4;
   repeated GatePlayerInfo allowedPlayers = 5;
   repeated GatePlayerInfo pendingRequests = 6;
-  // 0=无 1=待审批 2=已通过 3=已拒绝 4=归属人 5=未归属（禁止通行）
-  int32 myStatus = 7;
+  GateStatus myStatus = 7;
   string message = 8;
 }
 
@@ -136,9 +133,9 @@ message GateApplyReq {
 }
 
 message GateApplyAck {
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
-  int32 status = 3;
+  GateStatus status = 3;
   string message = 4;
 }
 
@@ -148,7 +145,7 @@ message GateApproveReq {
 }
 
 message GateApproveAck {
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
   string message = 3;
 }
@@ -159,7 +156,7 @@ message GateRemoveAccessReq {
 }
 
 message GateRemoveAccessAck {
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
   string message = 3;
 }
@@ -169,18 +166,18 @@ message GateClaimReq {
 }
 
 message GateClaimAck {
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
   string message = 3;
 }
 
 message GateAccessSync {
-  int32 code = 1;
+  GateResultCode code = 1;
   string instanceId = 2;
   uint64 ownerPlayerId = 3;
   repeated GatePlayerInfo allowedPlayers = 4;
   repeated GatePlayerInfo pendingRequests = 5;
-  int32 myStatus = 6;
+  GateStatus myStatus = 6;
   string message = 7;
 }
 

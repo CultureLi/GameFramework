@@ -15,7 +15,7 @@ namespace Assets.Editor.Protobuf
         private static string _csOutputDir = "Assets/HotFixScripts/GameMain/Protos";
 
 
-        [MenuItem("Tools/Protobuf/Gen")]
+        [MenuItem("Tools/GenProto")]
         public static void ConvertAllProtoToCs()
         {
             if (!Directory.Exists(_protoDir))

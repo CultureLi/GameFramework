@@ -34,7 +34,7 @@ Main
 3. 从 `Assets/AssetBundles/MapData/<区域名>/` 加载五个模块：
    `BuildingData`、`DecorateData`、`ResourceData`、`ObstacleData`、`BuildableAreaData`（缺失模块跳过）；
 4. 数据齐了以后在区域节点下创建 `MapDataStreaming`，按相机投射框创建/销毁地图实体；
-5. 单机模式通知 `PathfindingMgr` 换一份对应区域的 `navmesh.bytes`，玩家传送到新地图出生点；
+5. 区域切换只影响客户端显示；服务器地图由启动参数 `--scene` 固定，客户端不再有单机寻路/导航切换。
 6. 相机边界和注视点换成该区域配置（Midgard 0~500，OpenWorld 0~1000）。
 
 > 地块流式加载节点被隐藏时，已加载地块会在下一帧还回对象池
@@ -59,9 +59,9 @@ Main
 
 `MapEditorWindow` 的导出模块新增 **BuildableArea**（`All` 会一并勾选）。导出产物：
 
-| 模块 | 客户端 | 服务端 |
-|---|---|---|
-| BuildableArea | `Assets/AssetBundles/MapData/<地图名>/BuildableAreaData.asset` | `Server/MapData/<地图名>/BuildableAreaData.bytes` |
+| 模块 | 客户端 |
+|---|---|
+| BuildableArea | `Assets/AssetBundles/MapData/<地图名>/BuildableAreaData.asset` |
 
 导出的 `MapItemData`：
 
@@ -73,7 +73,7 @@ Size        = 矩形本地尺寸 X/Z
 RotationY   = 绕 Y 旋转
 ```
 
-二进制格式复用 `MapDataBinary v2`，服务端不需要改动即可按同一结构读取。
+客户端地图数据导出只生成 ScriptableObject，不再写服务端二进制文件。
 
 ### 2.3 运行时
 
@@ -122,9 +122,9 @@ RotationY   = 绕 Y 旋转
 
 | 端 | 文件 |
 |---|---|
-| 运行时 | `Map/MapData/MapArea.cs`、`MapDataMgr.cs`、`BuildableAreaData.cs`、`MapEntityCategory.cs` |
+| 运行时 | `Map/MapData/Runtime/MapArea.cs`、`MapDataMgr.cs`、`Map/MapData/Data/BuildableAreaData.cs`；`MapEntityCategory` 枚举在 `Protos/protos/enum.proto` |
 | 运行时 | `Map/CityBuilding/BuildableAreaMarker.cs`、`BuildableArea.cs`、`BuildableAreaMgr.cs`、`CityBuilding.cs`、`CityBuildCtrl.cs` |
-| 运行时 | `Stage/OpenWorld/TerrainChunkStreaming.cs`（区域隐藏时回收地块）、`Pathfinding/PathfindingMgr.cs`、`Pathfinding/LocalPlayerController.cs` |
+| 运行时 | `Map/MapData/StreamingLoader/TerrainChunkStreaming.cs`（区域隐藏时回收地块）、`Pathfinding/PathfindingMgr.cs`、`Pathfinding/LocalPlayerController.cs` |
 | 编辑器 | `Editor/MapEditor/MapEditorWindow.cs`、`MapDataExporter.cs`、`MapEditorUtils.cs` |
 | UI | `UI/Main/UIMain.cs`（「建造」下拉框）、`AssetBundles/UI/Main/UIMain.prefab`（「切换世界」按钮） |
 | 美术 | `Arts/Shader/Scene/BuildingPreview.shader`、`Arts/Map/MidGard/Material/BuildingPreview_Valid.mat`、`BuildingPreview_Invalid.mat` |

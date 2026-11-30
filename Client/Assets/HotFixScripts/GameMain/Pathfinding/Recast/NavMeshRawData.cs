@@ -5,6 +5,7 @@ namespace GameMain
 {
     /// <summary>
     /// Unity NavMeshExporter 导出的 .rnav 数据（与服务器 GameServer/Pathfinding/NavMeshRawData.cs 一致）。
+    /// 客户端只关心静态导航网格和 NavMeshLink，不处理关卡门数据。
     /// </summary>
     public sealed class NavMeshRawData
     {
@@ -18,13 +19,14 @@ namespace GameMain
         public int[] Indices = Array.Empty<int>();
         public byte[] Areas = Array.Empty<byte>();
         public List<NavMeshLinkData> Links = new List<NavMeshLinkData>();
-        /// <summary>.rnav v2 动态关卡门。</summary>
-        public List<NavMeshGateData> Gates = new List<NavMeshGateData>();
 
         public int VertexCount => Vertices.Length / 3;
         public int TriangleCount => Indices.Length / 3;
     }
 
+    /// <summary>
+    /// .rnav 里的 NavMeshLink（Unity NavMeshLink 导出）。
+    /// </summary>
     public sealed class NavMeshLinkData
     {
         public float[] StartPos = new float[3];
@@ -32,14 +34,5 @@ namespace GameMain
         public float Radius;
         public bool Bidirectional;
         public byte Area;
-    }
-
-    public sealed class NavMeshGateData
-    {
-        public int GateId;
-        public float[] Center = new float[3];
-        public float[] Size = new float[3];
-        public float RotationY;
-        public bool Open;
     }
 }

@@ -16,7 +16,6 @@ namespace GameEntry
 {
     internal class UIGameEntryLogin : ViewBase
     {
-        public TMP_Dropdown dropDown;
         public TMP_InputField accountInput;
         public TMP_InputField passwordInput;
         public Button btnLogin;
@@ -29,26 +28,6 @@ namespace GameEntry
             btnLogin.AddSafeListener(OnBtnLoginClick);
             if (btnLaunchServer != null)
                 btnLaunchServer.AddSafeListener(OnBtnLaunchServerClick);
-            dropDown.onValueChanged.AddListener(OnDropDownValueChanged);
-        }
-
-        void OnDropDownValueChanged(int idx)
-        {
-            GameModeSettings.Mode = idx == 0 ? GamePlayMode.SinglePlayer : GamePlayMode.Online;
-            UpdateInputState();
-        }
-
-        /// <summary>单机模式不需要账号密码，禁用输入框避免误解。</summary>
-        private void UpdateInputState()
-        {
-            bool singlePlayer = GameModeSettings.IsSinglePlayer;
-            if (accountInput != null)
-                accountInput.interactable = !singlePlayer;
-            if (passwordInput != null)
-                passwordInput.interactable = !singlePlayer;
-
-            if (btnLaunchServer != null)
-                btnLaunchServer.gameObject.SetActive(!singlePlayer);
         }
 
         /// <summary>
@@ -182,17 +161,6 @@ namespace GameEntry
             if (_loggingIn)
                 return;
 
-            // 单机模式不连接服务器，也不需要账号密码，直接进入 Main。
-            if (GameModeSettings.IsSinglePlayer)
-            {
-                _loggingIn = true;
-                Debug.Log("[Login] 单机模式，跳过网络连接");
-                EnterGameMain();
-                return;
-            }
-
-            Debug.Log("[Login] 联机模式，开始连接服务器");
-
             var account = accountInput != null ? accountInput.text.Trim() : string.Empty;
             var password = passwordInput != null ? passwordInput.text : string.Empty;
 
@@ -237,17 +205,7 @@ namespace GameEntry
         public override void OnShow(bool isInitShow, ViewData data)
         {
             base.OnShow(isInitShow, data);
-
-            // dropDown.value 默认 0（单机）；打开界面时同步一次全局模式。
-            if (dropDown != null)
-                GameModeSettings.Mode = dropDown.value == 1
-                    ? GamePlayMode.Online
-                    : GamePlayMode.SinglePlayer;
-
-            Debug.Log($"[Login] 登录界面模式={GameModeSettings.Mode} " +
-                      $"dropdown={(dropDown != null ? dropDown.value : -1)}");
-
-            UpdateInputState();
+            Debug.Log("[Login] 登录界面已打开");
         }
 
         public override void OnClose()

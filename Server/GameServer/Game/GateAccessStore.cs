@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using GameMain;
 using GameServer.Map;
 
@@ -59,15 +60,15 @@ public sealed class GateInfoSnapshot
 {
     public required string InstanceId;
     public ulong OwnerPlayerId;
-    public int MyStatus;
+    public GateStatus MyStatus;
     public List<ulong> AllowedPlayers = new();
     public List<ulong> PendingRequests = new();
 }
 
 public sealed class GateOperationResult
 {
-    public int Code;
-    public int Status;
+    public GateResultCode Code;
+    public GateStatus Status;
     public string Message = string.Empty;
     public GateInfoSnapshot? Snapshot;
 }
@@ -170,7 +171,7 @@ public sealed class GateAccessStore
             if (!_gates.TryGetValue(instanceId, out var gate))
                 return Fail(GateResultCode.NotFound, "关卡不存在");
 
-            int status = GetStatus(gate, playerId);
+            GateStatus status = GetStatus(gate, playerId);
             if (status == GateStatus.Unowned)
                 return Ok(GateStatus.Unowned, gate, "该关卡未归属，当前禁止通行，请先认领");
 
@@ -272,7 +273,7 @@ public sealed class GateAccessStore
         }
     }
 
-    private static int GetStatus(GateState gate, ulong playerId)
+    private static GateStatus GetStatus(GateState gate, ulong playerId)
     {
         if (gate.OwnerPlayerId == 0)
             return GateStatus.Unowned;
@@ -292,7 +293,7 @@ public sealed class GateAccessStore
         return GateStatus.None;
     }
 
-    private GateOperationResult Ok(int status, GateState gate, string message)
+    private GateOperationResult Ok(GateStatus status, GateState gate, string message)
     {
         return new GateOperationResult
         {
@@ -310,7 +311,7 @@ public sealed class GateAccessStore
         };
     }
 
-    private static GateOperationResult Fail(int code, string message)
+    private static GateOperationResult Fail(GateResultCode code, string message)
     {
         return new GateOperationResult
         {

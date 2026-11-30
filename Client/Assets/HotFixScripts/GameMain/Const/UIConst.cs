@@ -3,6 +3,7 @@
 ----------------------------*/
 public static class UIConst
 {
+    public const string kUIGatePopupInfo = "EntityInfo/UIGatePopupInfo";
     public const string kUIGameEntryLogin = "GameEntry/UIGameEntryLogin";
     public const string kUIGameEntryMsgBox = "GameEntry/UIGameEntryMsgBox";
     public const string kUIGameEntryProgress = "GameEntry/UIGameEntryProgress";
@@ -12,6 +13,7 @@ public static class UIConst
     public const string kUIPopup2 = "Popup/UIPopup2";
     public const string kUIRole = "Role/UIRole";
     public const string kUIRoot = "Root/UIRoot";
+    public const string kUISetting = "Setting/UISetting";
     public const string kUICommonMsgBox = "Common/MsgBox/UICommonMsgBox";
     public const string kUICommonTips = "Common/Tips/UICommonTips";
 }

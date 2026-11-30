@@ -1,3 +1,4 @@
+using Google.Protobuf.WellKnownTypes;
 using GameMain;
 using UnityEditor;
 using UnityEngine;
@@ -87,9 +88,6 @@ namespace MapEditor
                 dataEditor.name = DataEditorName;
                 EditorUtility.SetDirty(dataEditor);
             }
-
-            if (dataEditor.GetComponent<MapAuthoringRoot>() == null)
-                Undo.AddComponent<MapAuthoringRoot>(dataEditor);
 
             // 把旧布局里的分类节点统一收拢到 DataEditor 下。
             MigrateCategoryRoots(scene, dataEditor.transform);
@@ -226,12 +224,7 @@ namespace MapEditor
             if (sceneRoot == null || sceneRoot == dataEditor)
                 return;
 
-            // 如果 Scene 里还有别的内容，不要误删用户对象；至少去掉作者根标记，
-            // 避免运行时把整个 Scene 节点隐藏掉。
-            var marker = sceneRoot.GetComponent<MapAuthoringRoot>();
-            if (marker != null && sceneRoot.transform.childCount > 0)
-                Undo.DestroyObjectImmediate(marker);
-
+            // 如果 Scene 里还有别的内容，不要误删用户对象。
             if (sceneRoot.transform.childCount == 0)
             {
                 Undo.DestroyObjectImmediate(sceneRoot);

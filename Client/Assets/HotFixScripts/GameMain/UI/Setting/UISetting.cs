@@ -84,20 +84,20 @@ public class UISetting : ViewBase
             }
         }
 
-        if (PathfindingMgr.I == null)
+        if (GateMgr.I == null)
         {
-            Debug.LogWarning("[Setting] PathfindingMgr 未初始化");
+            Debug.LogWarning("[Setting] GateMgr 未初始化");
             return;
         }
 
         if (open.HasValue)
         {
-            PathfindingMgr.I.RequestGateState(gateId, open.Value);
+            GateMgr.I?.RequestGateState(gateId, open.Value);
             Debug.Log($"[Setting] 请求关卡 {gateId} {(open.Value ? "打开" : "关闭")}");
         }
         else
         {
-            PathfindingMgr.I.RequestGateToggle(gateId);
+            GateMgr.I?.RequestGateToggle(gateId);
             Debug.Log($"[Setting] 请求切换关卡 {gateId}");
         }
     }

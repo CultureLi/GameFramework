@@ -1,6 +1,7 @@
 using cfg;
 using Framework;
 using GameEntry;
+using Google.Protobuf.WellKnownTypes;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,6 +25,7 @@ namespace GameMain.UI
         private AsyncOperationHandle<GameObject> _buildDropdownHandle;
         private bool _buildDropdownLoading;
         private readonly List<MidgardBuildingCfg> _buildConfigs = new List<MidgardBuildingCfg>();
+        private bool _gateSubscribed;
 
         public void OnBtnGotoLoginClick()
         {
@@ -34,11 +36,40 @@ namespace GameMain.UI
         {
             base.OnShow(isInitShow, data);
             EnsureBuildDropdown();
+
+            if (!_gateSubscribed)
+            {
+                GateMgr.GateInfoReceived += OnGateInfoReceived;
+                _gateSubscribed = true;
+            }
         }
 
         public override void OnClose()
         {
+            if (_gateSubscribed)
+            {
+                GateMgr.GateInfoReceived -= OnGateInfoReceived;
+                _gateSubscribed = false;
+            }
+
             ReleaseBuildDropdown();
+        }
+
+        /// <summary>点击关卡建筑后，GateMgr 返回结果；UI 自己决定打开弹窗。</summary>
+        private void OnGateInfoReceived(GateInfoAck ack)
+        {
+            if (ack == null)
+                return;
+
+            if (ack.Code != GateResultCode.Success)
+            {
+                UIDelegate.I.ShowCommonTips(string.IsNullOrEmpty(ack.Message)
+                    ? "获取关卡信息失败"
+                    : ack.Message);
+                return;
+            }
+
+            FW.UIMgr.OpenPopup(UIConst.kUIGatePopupInfo, new GatePopupData { Info = ack });
         }
 
 

@@ -333,12 +333,12 @@ public sealed class TcpGameServer
     {
         if (!session.LoggedIn)
         {
-            await session.SendAsync(new GateStateSync { Code = 2 });
+            await session.SendAsync(new GateStateSync { Code = GateResultCode.NotLoggedIn });
             return;
         }
 
         foreach (var gate in _navMesh.Gates)
-            await session.SendAsync(BuildGateSync(gate, 0));
+            await session.SendAsync(BuildGateSync(gate, GateResultCode.Success));
 
         Log.Info($"会话 {session.Id} 查询关卡状态，共 {_navMesh.Gates.Count} 个");
     }
@@ -351,7 +351,7 @@ public sealed class TcpGameServer
             {
                 GateId = request.GateId,
                 Open = request.Open,
-                Code = 2
+                Code = GateResultCode.NotLoggedIn
             });
             return;
         }
@@ -362,7 +362,7 @@ public sealed class TcpGameServer
             {
                 GateId = request.GateId,
                 Open = request.Open,
-                Code = 1
+                Code = GateResultCode.NotFound
             });
             Log.Warn($"会话 {session.Id} 请求的关卡不存在: {request.GateId}");
             return;
@@ -375,16 +375,16 @@ public sealed class TcpGameServer
             {
                 GateId = request.GateId,
                 Open = request.Open,
-                Code = 1
+                Code = GateResultCode.NotFound
             });
             return;
         }
 
-        BroadcastGateState(BuildGateSync(gate, 0));
+        BroadcastGateState(BuildGateSync(gate, GateResultCode.Success));
         Log.Info($"[gate] 关卡 {gate.GateId} {(gate.Open ? "打开" : "关闭")}，广播给所有在线玩家");
     }
 
-    private static GateStateSync BuildGateSync(NavMeshGate gate, int code) => new()
+    private static GateStateSync BuildGateSync(NavMeshGate gate, GateResultCode code) => new()
     {
         GateId = gate.GateId,
         Open = gate.Open,
@@ -591,7 +591,7 @@ public sealed class TcpGameServer
         return ack;
     }
 
-    private static GateAccessSync BuildGateSync(GateInfoSnapshot info, int code = GateResultCode.Success)
+    private static GateAccessSync BuildGateSync(GateInfoSnapshot info, GateResultCode code = GateResultCode.Success)
     {
         var sync = new GateAccessSync
         {

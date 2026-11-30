@@ -80,27 +80,22 @@ namespace GameMain
 
                 if (version >= 2)
                 {
+                    // v2 文件末尾是关卡门数据；客户端只保留寻路基础能力，这里读掉即可。
                     var gateCount = reader.ReadInt32();
                     if (gateCount < 0)
                         throw new InvalidDataException($"关卡门数量非法: {gateCount}");
 
                     for (var i = 0; i < gateCount; i++)
                     {
-                        var gate = new NavMeshGateData
-                        {
-                            GateId = reader.ReadInt32(),
-                            Center = new[] { reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle() },
-                            Size = new[] { reader.ReadSingle(), reader.ReadSingle(), reader.ReadSingle() },
-                            RotationY = reader.ReadSingle(),
-                            Open = reader.ReadByte() != 0,
-                        };
-
-                        if (gate.GateId <= 0)
-                            throw new InvalidDataException($"关卡门 gateID 非法: {gate.GateId}");
-                        if (gate.Size[0] <= 0f || gate.Size[1] <= 0f || gate.Size[2] <= 0f)
-                            throw new InvalidDataException($"关卡门 {gate.GateId} 尺寸非法");
-
-                        data.Gates.Add(gate);
+                        reader.ReadInt32();             // gateId
+                        reader.ReadSingle();            // center x
+                        reader.ReadSingle();            // center y
+                        reader.ReadSingle();            // center z
+                        reader.ReadSingle();            // size x
+                        reader.ReadSingle();            // size y
+                        reader.ReadSingle();            // size z
+                        reader.ReadSingle();            // rotationY
+                        reader.ReadByte();              // open
                     }
                 }
 

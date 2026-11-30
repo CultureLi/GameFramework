@@ -46,37 +46,44 @@ namespace Google.Protobuf.WellKnownTypes {
             "ZXESDQoFc3BlZWQYASABKAIiQQoQU2V0TW92ZVNwZWVkU3luYxIQCghwbGF5",
             "ZXJJZBgBIAEoBBINCgVzcGVlZBgCIAEoAhIMCgRjb2RlGAMgASgFIhMKEUdh",
             "dGVTdGF0ZVF1ZXJ5UmVxIiwKDEdhdGVTdGF0ZVJlcRIOCgZnYXRlSWQYASAB",
-            "KAUSDAoEb3BlbhgCIAEoCCKaAQoNR2F0ZVN0YXRlU3luYxIOCgZnYXRlSWQY",
-            "ASABKAUSDAoEb3BlbhgCIAEoCBIMCgRjb2RlGAMgASgFEiUKBmNlbnRlchgE",
-            "IAEoCzIVLmdvb2dsZS5wcm90b2J1Zi5WZWMzEiMKBHNpemUYBSABKAsyFS5n",
-            "b29nbGUucHJvdG9idWYuVmVjMxIRCglyb3RhdGlvblkYBiABKAIiIQoLR2F0",
-            "ZUluZm9SZXESEgoKaW5zdGFuY2VJZBgBIAEoCSIiCg5HYXRlUGxheWVySW5m",
-            "bxIQCghwbGF5ZXJJZBgBIAEoBCLtAQoLR2F0ZUluZm9BY2sSDAoEY29kZRgB",
-            "IAEoBRISCgppbnN0YW5jZUlkGAIgASgJEhUKDW93bmVyUGxheWVySWQYAyAB",
-            "KAQSDwoHaXNPd25lchgEIAEoCBI3Cg5hbGxvd2VkUGxheWVycxgFIAMoCzIf",
-            "Lmdvb2dsZS5wcm90b2J1Zi5HYXRlUGxheWVySW5mbxI4Cg9wZW5kaW5nUmVx",
-            "dWVzdHMYBiADKAsyHy5nb29nbGUucHJvdG9idWYuR2F0ZVBsYXllckluZm8S",
-            "EAoIbXlTdGF0dXMYByABKAUSDwoHbWVzc2FnZRgIIAEoCSIiCgxHYXRlQXBw",
-            "bHlSZXESEgoKaW5zdGFuY2VJZBgBIAEoCSJRCgxHYXRlQXBwbHlBY2sSDAoE",
-            "Y29kZRgBIAEoBRISCgppbnN0YW5jZUlkGAIgASgJEg4KBnN0YXR1cxgDIAEo",
-            "BRIPCgdtZXNzYWdlGAQgASgJIjYKDkdhdGVBcHByb3ZlUmVxEhIKCmluc3Rh",
-            "bmNlSWQYASABKAkSEAoIcGxheWVySWQYAiABKAQiQwoOR2F0ZUFwcHJvdmVB",
-            "Y2sSDAoEY29kZRgBIAEoBRISCgppbnN0YW5jZUlkGAIgASgJEg8KB21lc3Nh",
-            "Z2UYAyABKAkiOwoTR2F0ZVJlbW92ZUFjY2Vzc1JlcRISCgppbnN0YW5jZUlk",
-            "GAEgASgJEhAKCHBsYXllcklkGAIgASgEIkgKE0dhdGVSZW1vdmVBY2Nlc3NB",
-            "Y2sSDAoEY29kZRgBIAEoBRISCgppbnN0YW5jZUlkGAIgASgJEg8KB21lc3Nh",
-            "Z2UYAyABKAkiIgoMR2F0ZUNsYWltUmVxEhIKCmluc3RhbmNlSWQYASABKAki",
-            "QQoMR2F0ZUNsYWltQWNrEgwKBGNvZGUYASABKAUSEgoKaW5zdGFuY2VJZBgC",
-            "IAEoCRIPCgdtZXNzYWdlGAMgASgJIt8BCg5HYXRlQWNjZXNzU3luYxIMCgRj",
-            "b2RlGAEgASgFEhIKCmluc3RhbmNlSWQYAiABKAkSFQoNb3duZXJQbGF5ZXJJ",
-            "ZBgDIAEoBBI3Cg5hbGxvd2VkUGxheWVycxgEIAMoCzIfLmdvb2dsZS5wcm90",
-            "b2J1Zi5HYXRlUGxheWVySW5mbxI4Cg9wZW5kaW5nUmVxdWVzdHMYBSADKAsy",
-            "Hy5nb29nbGUucHJvdG9idWYuR2F0ZVBsYXllckluZm8SEAoIbXlTdGF0dXMY",
-            "BiABKAUSDwoHbWVzc2FnZRgHIAEoCSIiCgxIZWFydEJlYXRSZXESEgoKY2xp",
-            "ZW50VGltZRgBIAEoAyI2CgxIZWFydEJlYXRBY2sSEgoKY2xpZW50VGltZRgB",
-            "IAEoAxISCgpzZXJ2ZXJUaW1lGAIgASgDQkxaI2dhbWVmcmFtZXdvcmsvc2Vy",
-            "dmVyL3BiL2FwaXBiO2FwaXBiogIDR1BCqgIeR29vZ2xlLlByb3RvYnVmLldl",
-            "bGxLbm93blR5cGVzYgZwcm90bzM="));
+            "KAUSDAoEb3BlbhgCIAEoCCK7AQoNR2F0ZVN0YXRlU3luYxIOCgZnYXRlSWQY",
+            "ASABKAUSDAoEb3BlbhgCIAEoCBItCgRjb2RlGAMgASgOMh8uZ29vZ2xlLnBy",
+            "b3RvYnVmLkdhdGVSZXN1bHRDb2RlEiUKBmNlbnRlchgEIAEoCzIVLmdvb2ds",
+            "ZS5wcm90b2J1Zi5WZWMzEiMKBHNpemUYBSABKAsyFS5nb29nbGUucHJvdG9i",
+            "dWYuVmVjMxIRCglyb3RhdGlvblkYBiABKAIiIQoLR2F0ZUluZm9SZXESEgoK",
+            "aW5zdGFuY2VJZBgBIAEoCSIiCg5HYXRlUGxheWVySW5mbxIQCghwbGF5ZXJJ",
+            "ZBgBIAEoBCKrAgoLR2F0ZUluZm9BY2sSLQoEY29kZRgBIAEoDjIfLmdvb2ds",
+            "ZS5wcm90b2J1Zi5HYXRlUmVzdWx0Q29kZRISCgppbnN0YW5jZUlkGAIgASgJ",
+            "EhUKDW93bmVyUGxheWVySWQYAyABKAQSDwoHaXNPd25lchgEIAEoCBI3Cg5h",
+            "bGxvd2VkUGxheWVycxgFIAMoCzIfLmdvb2dsZS5wcm90b2J1Zi5HYXRlUGxh",
+            "eWVySW5mbxI4Cg9wZW5kaW5nUmVxdWVzdHMYBiADKAsyHy5nb29nbGUucHJv",
+            "dG9idWYuR2F0ZVBsYXllckluZm8SLQoIbXlTdGF0dXMYByABKA4yGy5nb29n",
+            "bGUucHJvdG9idWYuR2F0ZVN0YXR1cxIPCgdtZXNzYWdlGAggASgJIiIKDEdh",
+            "dGVBcHBseVJlcRISCgppbnN0YW5jZUlkGAEgASgJIo8BCgxHYXRlQXBwbHlB",
+            "Y2sSLQoEY29kZRgBIAEoDjIfLmdvb2dsZS5wcm90b2J1Zi5HYXRlUmVzdWx0",
+            "Q29kZRISCgppbnN0YW5jZUlkGAIgASgJEisKBnN0YXR1cxgDIAEoDjIbLmdv",
+            "b2dsZS5wcm90b2J1Zi5HYXRlU3RhdHVzEg8KB21lc3NhZ2UYBCABKAkiNgoO",
+            "R2F0ZUFwcHJvdmVSZXESEgoKaW5zdGFuY2VJZBgBIAEoCRIQCghwbGF5ZXJJ",
+            "ZBgCIAEoBCJkCg5HYXRlQXBwcm92ZUFjaxItCgRjb2RlGAEgASgOMh8uZ29v",
+            "Z2xlLnByb3RvYnVmLkdhdGVSZXN1bHRDb2RlEhIKCmluc3RhbmNlSWQYAiAB",
+            "KAkSDwoHbWVzc2FnZRgDIAEoCSI7ChNHYXRlUmVtb3ZlQWNjZXNzUmVxEhIK",
+            "Cmluc3RhbmNlSWQYASABKAkSEAoIcGxheWVySWQYAiABKAQiaQoTR2F0ZVJl",
+            "bW92ZUFjY2Vzc0FjaxItCgRjb2RlGAEgASgOMh8uZ29vZ2xlLnByb3RvYnVm",
+            "LkdhdGVSZXN1bHRDb2RlEhIKCmluc3RhbmNlSWQYAiABKAkSDwoHbWVzc2Fn",
+            "ZRgDIAEoCSIiCgxHYXRlQ2xhaW1SZXESEgoKaW5zdGFuY2VJZBgBIAEoCSJi",
+            "CgxHYXRlQ2xhaW1BY2sSLQoEY29kZRgBIAEoDjIfLmdvb2dsZS5wcm90b2J1",
+            "Zi5HYXRlUmVzdWx0Q29kZRISCgppbnN0YW5jZUlkGAIgASgJEg8KB21lc3Nh",
+            "Z2UYAyABKAkinQIKDkdhdGVBY2Nlc3NTeW5jEi0KBGNvZGUYASABKA4yHy5n",
+            "b29nbGUucHJvdG9idWYuR2F0ZVJlc3VsdENvZGUSEgoKaW5zdGFuY2VJZBgC",
+            "IAEoCRIVCg1vd25lclBsYXllcklkGAMgASgEEjcKDmFsbG93ZWRQbGF5ZXJz",
+            "GAQgAygLMh8uZ29vZ2xlLnByb3RvYnVmLkdhdGVQbGF5ZXJJbmZvEjgKD3Bl",
+            "bmRpbmdSZXF1ZXN0cxgFIAMoCzIfLmdvb2dsZS5wcm90b2J1Zi5HYXRlUGxh",
+            "eWVySW5mbxItCghteVN0YXR1cxgGIAEoDjIbLmdvb2dsZS5wcm90b2J1Zi5H",
+            "YXRlU3RhdHVzEg8KB21lc3NhZ2UYByABKAkiIgoMSGVhcnRCZWF0UmVxEhIK",
+            "CmNsaWVudFRpbWUYASABKAMiNgoMSGVhcnRCZWF0QWNrEhIKCmNsaWVudFRp",
+            "bWUYASABKAMSEgoKc2VydmVyVGltZRgCIAEoA0JMWiNnYW1lZnJhbWV3b3Jr",
+            "L3NlcnZlci9wYi9hcGlwYjthcGlwYqICA0dQQqoCHkdvb2dsZS5Qcm90b2J1",
+            "Zi5XZWxsS25vd25UeXBlc2IGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::Google.Protobuf.WellKnownTypes.EnumReflection.Descriptor, global::Google.Protobuf.WellKnownTypes.StructReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -3654,13 +3661,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 3;
-    private int code_;
-    /// <summary>
-    /// 0=成功 1=关卡不存在 2=未登录
-    /// </summary>
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -3739,7 +3743,7 @@ namespace Google.Protobuf.WellKnownTypes {
       int hash = 1;
       if (GateId != 0) hash ^= GateId.GetHashCode();
       if (Open != false) hash ^= Open.GetHashCode();
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (center_ != null) hash ^= Center.GetHashCode();
       if (size_ != null) hash ^= Size.GetHashCode();
       if (RotationY != 0F) hash ^= pbc::ProtobufEqualityComparers.BitwiseSingleEqualityComparer.GetHashCode(RotationY);
@@ -3769,9 +3773,9 @@ namespace Google.Protobuf.WellKnownTypes {
         output.WriteRawTag(16);
         output.WriteBool(Open);
       }
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(24);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (center_ != null) {
         output.WriteRawTag(34);
@@ -3803,9 +3807,9 @@ namespace Google.Protobuf.WellKnownTypes {
         output.WriteRawTag(16);
         output.WriteBool(Open);
       }
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(24);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (center_ != null) {
         output.WriteRawTag(34);
@@ -3835,8 +3839,8 @@ namespace Google.Protobuf.WellKnownTypes {
       if (Open != false) {
         size += 1 + 1;
       }
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (center_ != null) {
         size += 1 + pb::CodedOutputStream.ComputeMessageSize(Center);
@@ -3865,7 +3869,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other.Open != false) {
         Open = other.Open;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.center_ != null) {
@@ -3911,7 +3915,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 24: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 34: {
@@ -3960,7 +3964,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 24: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 34: {
@@ -4438,13 +4442,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
-    /// <summary>
-    /// 0=成功 1=关卡不存在 2=不是关卡 3=未登录
-    /// </summary>
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -4511,13 +4512,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "myStatus" field.</summary>
     public const int MyStatusFieldNumber = 7;
-    private int myStatus_;
-    /// <summary>
-    /// 0=无 1=待审批 2=已通过 3=已拒绝 4=归属人 5=未归属（禁止通行）
-    /// </summary>
+    private global::Google.Protobuf.WellKnownTypes.GateStatus myStatus_ = global::Google.Protobuf.WellKnownTypes.GateStatus.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int MyStatus {
+    public global::Google.Protobuf.WellKnownTypes.GateStatus MyStatus {
       get { return myStatus_; }
       set {
         myStatus_ = value;
@@ -4566,13 +4564,13 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
       if (OwnerPlayerId != 0UL) hash ^= OwnerPlayerId.GetHashCode();
       if (IsOwner != false) hash ^= IsOwner.GetHashCode();
       hash ^= allowedPlayers_.GetHashCode();
       hash ^= pendingRequests_.GetHashCode();
-      if (MyStatus != 0) hash ^= MyStatus.GetHashCode();
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) hash ^= MyStatus.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -4592,9 +4590,9 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -4610,9 +4608,9 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.WriteTo(output, _repeated_allowedPlayers_codec);
       pendingRequests_.WriteTo(output, _repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(56);
-        output.WriteInt32(MyStatus);
+        output.WriteEnum((int) MyStatus);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(66);
@@ -4628,9 +4626,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -4646,9 +4644,9 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.WriteTo(ref output, _repeated_allowedPlayers_codec);
       pendingRequests_.WriteTo(ref output, _repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(56);
-        output.WriteInt32(MyStatus);
+        output.WriteEnum((int) MyStatus);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(66);
@@ -4664,8 +4662,8 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
@@ -4678,8 +4676,8 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       size += allowedPlayers_.CalculateSize(_repeated_allowedPlayers_codec);
       size += pendingRequests_.CalculateSize(_repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(MyStatus);
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) MyStatus);
       }
       if (Message.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
@@ -4696,7 +4694,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
@@ -4710,7 +4708,7 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.Add(other.allowedPlayers_);
       pendingRequests_.Add(other.pendingRequests_);
-      if (other.MyStatus != 0) {
+      if (other.MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         MyStatus = other.MyStatus;
       }
       if (other.Message.Length != 0) {
@@ -4736,7 +4734,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -4760,7 +4758,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 56: {
-            MyStatus = input.ReadInt32();
+            MyStatus = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 66: {
@@ -4787,7 +4785,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -4811,7 +4809,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 56: {
-            MyStatus = input.ReadInt32();
+            MyStatus = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 66: {
@@ -5073,10 +5071,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -5097,10 +5095,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "status" field.</summary>
     public const int StatusFieldNumber = 3;
-    private int status_;
+    private global::Google.Protobuf.WellKnownTypes.GateStatus status_ = global::Google.Protobuf.WellKnownTypes.GateStatus.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Status {
+    public global::Google.Protobuf.WellKnownTypes.GateStatus Status {
       get { return status_; }
       set {
         status_ = value;
@@ -5145,9 +5143,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
-      if (Status != 0) hash ^= Status.GetHashCode();
+      if (Status != global::Google.Protobuf.WellKnownTypes.GateStatus.None) hash ^= Status.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -5167,17 +5165,17 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
         output.WriteString(InstanceId);
       }
-      if (Status != 0) {
+      if (Status != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(24);
-        output.WriteInt32(Status);
+        output.WriteEnum((int) Status);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(34);
@@ -5193,17 +5191,17 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
         output.WriteString(InstanceId);
       }
-      if (Status != 0) {
+      if (Status != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(24);
-        output.WriteInt32(Status);
+        output.WriteEnum((int) Status);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(34);
@@ -5219,14 +5217,14 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
       }
-      if (Status != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Status);
+      if (Status != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Status);
       }
       if (Message.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
@@ -5243,13 +5241,13 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
         InstanceId = other.InstanceId;
       }
-      if (other.Status != 0) {
+      if (other.Status != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         Status = other.Status;
       }
       if (other.Message.Length != 0) {
@@ -5275,7 +5273,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -5283,7 +5281,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 24: {
-            Status = input.ReadInt32();
+            Status = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 34: {
@@ -5310,7 +5308,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -5318,7 +5316,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 24: {
-            Status = input.ReadInt32();
+            Status = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 34: {
@@ -5616,10 +5614,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -5675,7 +5673,7 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
@@ -5696,9 +5694,9 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -5718,9 +5716,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -5740,8 +5738,8 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
@@ -5761,7 +5759,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
@@ -5790,7 +5788,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -5821,7 +5819,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -6123,10 +6121,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -6182,7 +6180,7 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
@@ -6203,9 +6201,9 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -6225,9 +6223,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -6247,8 +6245,8 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
@@ -6268,7 +6266,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
@@ -6297,7 +6295,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -6328,7 +6326,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -6593,10 +6591,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -6652,7 +6650,7 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
@@ -6673,9 +6671,9 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -6695,9 +6693,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -6717,8 +6715,8 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
@@ -6738,7 +6736,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
@@ -6767,7 +6765,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -6798,7 +6796,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -6869,10 +6867,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "code" field.</summary>
     public const int CodeFieldNumber = 1;
-    private int code_;
+    private global::Google.Protobuf.WellKnownTypes.GateResultCode code_ = global::Google.Protobuf.WellKnownTypes.GateResultCode.Success;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int Code {
+    public global::Google.Protobuf.WellKnownTypes.GateResultCode Code {
       get { return code_; }
       set {
         code_ = value;
@@ -6927,10 +6925,10 @@ namespace Google.Protobuf.WellKnownTypes {
 
     /// <summary>Field number for the "myStatus" field.</summary>
     public const int MyStatusFieldNumber = 6;
-    private int myStatus_;
+    private global::Google.Protobuf.WellKnownTypes.GateStatus myStatus_ = global::Google.Protobuf.WellKnownTypes.GateStatus.None;
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int MyStatus {
+    public global::Google.Protobuf.WellKnownTypes.GateStatus MyStatus {
       get { return myStatus_; }
       set {
         myStatus_ = value;
@@ -6978,12 +6976,12 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override int GetHashCode() {
       int hash = 1;
-      if (Code != 0) hash ^= Code.GetHashCode();
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) hash ^= Code.GetHashCode();
       if (InstanceId.Length != 0) hash ^= InstanceId.GetHashCode();
       if (OwnerPlayerId != 0UL) hash ^= OwnerPlayerId.GetHashCode();
       hash ^= allowedPlayers_.GetHashCode();
       hash ^= pendingRequests_.GetHashCode();
-      if (MyStatus != 0) hash ^= MyStatus.GetHashCode();
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) hash ^= MyStatus.GetHashCode();
       if (Message.Length != 0) hash ^= Message.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
@@ -7003,9 +7001,9 @@ namespace Google.Protobuf.WellKnownTypes {
     #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       output.WriteRawMessage(this);
     #else
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -7017,9 +7015,9 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.WriteTo(output, _repeated_allowedPlayers_codec);
       pendingRequests_.WriteTo(output, _repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(48);
-        output.WriteInt32(MyStatus);
+        output.WriteEnum((int) MyStatus);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(58);
@@ -7035,9 +7033,9 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Code != 0) {
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         output.WriteRawTag(8);
-        output.WriteInt32(Code);
+        output.WriteEnum((int) Code);
       }
       if (InstanceId.Length != 0) {
         output.WriteRawTag(18);
@@ -7049,9 +7047,9 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.WriteTo(ref output, _repeated_allowedPlayers_codec);
       pendingRequests_.WriteTo(ref output, _repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         output.WriteRawTag(48);
-        output.WriteInt32(MyStatus);
+        output.WriteEnum((int) MyStatus);
       }
       if (Message.Length != 0) {
         output.WriteRawTag(58);
@@ -7067,8 +7065,8 @@ namespace Google.Protobuf.WellKnownTypes {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public int CalculateSize() {
       int size = 0;
-      if (Code != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(Code);
+      if (Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Code);
       }
       if (InstanceId.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(InstanceId);
@@ -7078,8 +7076,8 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       size += allowedPlayers_.CalculateSize(_repeated_allowedPlayers_codec);
       size += pendingRequests_.CalculateSize(_repeated_pendingRequests_codec);
-      if (MyStatus != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeInt32Size(MyStatus);
+      if (MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) MyStatus);
       }
       if (Message.Length != 0) {
         size += 1 + pb::CodedOutputStream.ComputeStringSize(Message);
@@ -7096,7 +7094,7 @@ namespace Google.Protobuf.WellKnownTypes {
       if (other == null) {
         return;
       }
-      if (other.Code != 0) {
+      if (other.Code != global::Google.Protobuf.WellKnownTypes.GateResultCode.Success) {
         Code = other.Code;
       }
       if (other.InstanceId.Length != 0) {
@@ -7107,7 +7105,7 @@ namespace Google.Protobuf.WellKnownTypes {
       }
       allowedPlayers_.Add(other.allowedPlayers_);
       pendingRequests_.Add(other.pendingRequests_);
-      if (other.MyStatus != 0) {
+      if (other.MyStatus != global::Google.Protobuf.WellKnownTypes.GateStatus.None) {
         MyStatus = other.MyStatus;
       }
       if (other.Message.Length != 0) {
@@ -7133,7 +7131,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -7153,7 +7151,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 48: {
-            MyStatus = input.ReadInt32();
+            MyStatus = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 58: {
@@ -7180,7 +7178,7 @@ namespace Google.Protobuf.WellKnownTypes {
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
           case 8: {
-            Code = input.ReadInt32();
+            Code = (global::Google.Protobuf.WellKnownTypes.GateResultCode) input.ReadEnum();
             break;
           }
           case 18: {
@@ -7200,7 +7198,7 @@ namespace Google.Protobuf.WellKnownTypes {
             break;
           }
           case 48: {
-            MyStatus = input.ReadInt32();
+            MyStatus = (global::Google.Protobuf.WellKnownTypes.GateStatus) input.ReadEnum();
             break;
           }
           case 58: {
