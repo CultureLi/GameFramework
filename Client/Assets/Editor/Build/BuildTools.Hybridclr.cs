@@ -38,6 +38,9 @@ namespace Assets.Editor.Build
             Debug.Log("BuildHybridclr 开始");
             var st = System.Diagnostics.Stopwatch.StartNew();
 
+            // 单独点菜单时也要保证有启用场景，否则 GenerateStripedAOTDlls 的 BuildPlayer 会失败
+            EnsureBuildScenes();
+
             RefreshHotFixPaths();
 
             PrebuildCommand.GenerateAll();

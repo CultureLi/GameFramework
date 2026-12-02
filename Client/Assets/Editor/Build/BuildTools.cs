@@ -40,6 +40,10 @@ namespace Assets.Editor.Build
 
             SwitchToTargetPlatform();
 
+            // HybridCLR 的 GenerateStripedAOTDlls 和最终 BuildPlayer 都依赖
+            // EditorBuildSettings 里已启用的场景；列表为空会报 "Cannot build untitled scene"。
+            EnsureBuildScenes();
+
             if (buildParams.buildHybridclr)
             {
                 BuildHybridclrAll();
@@ -70,6 +74,31 @@ namespace Assets.Editor.Build
             BuildPlayer();
 
             CopyConfigDataToServer();
+        }
+
+        /// <summary>
+        /// 保证 EditorBuildSettings 至少启用了一个场景。
+        /// HybridCLR 的 GenerateStripedAOTDlls 会先做一次 BuildPlayer，
+        /// 场景列表为空时会失败并报 "Cannot build untitled scene"。
+        /// </summary>
+        private static void EnsureBuildScenes()
+        {
+            var scenes = EditorBuildSettings.scenes;
+            if (scenes != null && scenes.Any(s => s.enabled))
+                return;
+
+            var launcher = scenes?.FirstOrDefault(s =>
+                s.path.EndsWith("/Launcher.unity", StringComparison.OrdinalIgnoreCase));
+
+            if (launcher == null)
+            {
+                Debug.LogError("[BuildTools] EditorBuildSettings 没有启用任何场景，且找不到 Launcher.unity，构建会失败");
+                return;
+            }
+
+            launcher.enabled = true;
+            EditorBuildSettings.scenes = scenes;
+            Debug.Log("[BuildTools] EditorBuildSettings 没有启用场景，已自动启用 Launcher.unity");
         }
 
         private static void Init()
