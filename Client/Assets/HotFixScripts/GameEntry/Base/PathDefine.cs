@@ -12,7 +12,7 @@ namespace GameEntry
     public partial class PathDefine
     {
         public static string platformSubFolder = PlatformMappingService.GetPlatformPathSubFolder();
-        public static string remoteUrl => AppConfig.GetResUpdateUrl();
+        public static string remoteUrl => AppInfo.GetResUpdateUrl();
         public static readonly string remoteBundleUrl = Path.Combine(remoteUrl, platformSubFolder, "Bundles");
 
         public static readonly string remoteCatalogUrl = Path.Combine(remoteUrl, platformSubFolder, "catalog.json");
@@ -50,5 +50,11 @@ namespace GameEntry
         public static readonly string remoteConfigDataPath = Path.Combine(remoteUrl, "Config");
 
         public static readonly string originConfigDataPath = Path.Combine(Application.streamingAssetsPath, "Config");
+
+        // P0-6：记录当前安装包的 Application.buildGUID（由 Launcher 启动时写入）。
+        // 覆盖安装后 buildGUID 变化，Launcher 据此清理旧的热更缓存。
+        // 注意：Launcher.cs（AOT 程序集）不能引用 GameEntry 里的这个类型，那边
+        // 必须用同样的文件名字面量重复写一份——改这里记得同步改 Launcher.cs。
+        public static readonly string persistentBuildGuidStampPath = Path.Combine(Application.persistentDataPath, "hotfixBuildGuid.txt");
     }
 }

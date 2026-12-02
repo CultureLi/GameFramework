@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using AOTBase;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
@@ -79,6 +80,84 @@ namespace Framework
 
             // 只有所有重试都失败才回调一次 null，避免调用方收到多次失败通知。
             completedCb?.Invoke(null);
+        }
+
+        /// <summary>
+        /// 下载到临时文件 + 校验（大小/哈希）+ 原子改名，整次重试（不支持断点续传）。
+        /// DLL 热更和 Config zip 热更共用这一个方法：DLL 传完整哈希（hashTruncateToBytes=-1），
+        /// Config zip 传 Luban 生成的截断哈希（hashTruncateToBytes=4）。
+        /// </summary>
+        public IEnumerator DownloadAndVerifyToFile(string url, string finalPath, long expectedSize, string expectedHashHex,
+            int hashTruncateToBytes, Action<bool> completedCb, int tryCount = 3, int timeout = 10)
+        {
+            var partPath = finalPath + ".part";
+
+            for (int i = 0; i < tryCount; i++)
+            {
+                // 清理上一次失败/上一轮重试留下的半截文件，避免 append 到坏数据上。
+                if (File.Exists(partPath))
+                {
+                    try { File.Delete(partPath); } catch (Exception e) { Debug.LogException(e); }
+                }
+
+                var dir = Path.GetDirectoryName(finalPath);
+                if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+                {
+                    Directory.CreateDirectory(dir);
+                }
+
+                bool verified = false;
+                using (var uwr = UnityWebRequest.Get(url))
+                {
+                    uwr.timeout = timeout;
+                    uwr.downloadHandler = new DownloadHandlerFile(partPath, append: false);
+                    yield return uwr.SendWebRequest();
+
+                    if (uwr.result == UnityWebRequest.Result.Success)
+                    {
+                        verified = HashUtility.VerifyFile(partPath, expectedSize, expectedHashHex, hashTruncateToBytes);
+                        if (!verified)
+                        {
+                            Debug.LogWarning($"download verify failed ({i + 1}/{tryCount}): {url}");
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogWarning($"download failed ({i + 1}/{tryCount}): {url} error: {uwr.error}");
+                    }
+                }
+
+                if (verified)
+                {
+                    try
+                    {
+                        if (File.Exists(finalPath))
+                        {
+                            File.Delete(finalPath);
+                        }
+                        File.Move(partPath, finalPath);
+                        completedCb?.Invoke(true);
+                    }
+                    catch (Exception e)
+                    {
+                        Debug.LogException(e);
+                        completedCb?.Invoke(false);
+                    }
+                    yield break;
+                }
+
+                if (File.Exists(partPath))
+                {
+                    try { File.Delete(partPath); } catch (Exception e) { Debug.LogException(e); }
+                }
+
+                if (i < tryCount - 1)
+                {
+                    yield return new WaitForSeconds(1f);
+                }
+            }
+
+            completedCb?.Invoke(false);
         }
 
         /// <summary>

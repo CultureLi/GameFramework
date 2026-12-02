@@ -19,7 +19,18 @@ namespace Assets.Editor.Build
 
         static string hotFixDllManifestSavePath = Path.Combine(hotUpdateDllPath, "hotFixDllManifest.json");
 
-        static string serverHotFixDllPath = Path.Combine("../HttpServer", PlatformMappingService.GetPlatformPathSubFolder(), "HotFixDll");
+        static string serverHotFixDllPath = Path.Combine(GetHttpServerRoot(), PlatformMappingService.GetPlatformPathSubFolder(), "HotFixDll");
+
+        /// <summary>
+        /// 按当前激活的构建平台刷新各路径。静态字段只在类加载时算一次，
+        /// 单独点菜单（如"拷贝热更资源到HttpServer"）时可能已经切过平台，必须重算。
+        /// </summary>
+        static void RefreshHotFixPaths()
+        {
+            hotUpdateDllPath = Path.Combine(HybridCLRSettings.Instance.hotUpdateDllCompileOutputRootDir, EditorUserBuildSettings.activeBuildTarget.ToString());
+            hotFixDllManifestSavePath = Path.Combine(hotUpdateDllPath, "hotFixDllManifest.json");
+            serverHotFixDllPath = Path.Combine(GetServerPlatformDir(), "HotFixDll");
+        }
 
         [MenuItem("BuildTools/Hybridclr/BuildHybridclrAll")]
         public static void BuildHybridclrAll()
@@ -27,11 +38,7 @@ namespace Assets.Editor.Build
             Debug.Log("BuildHybridclr 开始");
             var st = System.Diagnostics.Stopwatch.StartNew();
 
-            hotUpdateDllPath = Path.Combine(HybridCLRSettings.Instance.hotUpdateDllCompileOutputRootDir, EditorUserBuildSettings.activeBuildTarget.ToString());
-
-            hotFixDllManifestSavePath = Path.Combine(hotUpdateDllPath, "hotFixDllManifest.json");
-
-            serverHotFixDllPath = Path.Combine("../HttpServer", PlatformMappingService.GetPlatformPathSubFolder(), "HotFixDll");
+            RefreshHotFixPaths();
 
             PrebuildCommand.GenerateAll();
             LogTime("PrebuildCommand.GenerateAll", st.ElapsedMilliseconds);
@@ -153,12 +160,17 @@ namespace Assets.Editor.Build
                 }
 
                 var dllFile = File.ReadAllBytes(dllFilePath);
-                string hash = HashingMethods.Calculate(dllFile).ToString();
+                // 改用运行时可复现的 SHA-256（AOTBase.HashUtility），不再用 Editor 专用的
+                // HashingMethods.Calculate() —— 那个算法运行时（Launcher/DownloadHotfixDllStage）
+                // 没法复现，导致下载后的 DLL 永远没法做完整性校验。换算法后旧 manifest 失效，
+                // 必须连同服务端和下一个 Player 包的 StreamingAssets 一起重新构建发布。
+                string hash = HashUtility.ComputeSha256Hex(dllFile);
 
                 DllInfo info = new DllInfo
                 {
                     name = asmdef.name,
                     hash = hash,
+                    size = dllFile.LongLength,
                     dependencies = dependencies
                 };
 
@@ -176,9 +188,18 @@ namespace Assets.Editor.Build
         [MenuItem("BuildTools/Hybridclr/拷贝HotFixDll到HttpServer")]
         public static void CopyHotFixDllToServer()
         {
-            if (!Directory.Exists(buildParams.platformDir))
+            RefreshHotFixPaths();
+
+            if (!File.Exists(hotFixDllManifestSavePath))
             {
-                Directory.CreateDirectory(buildParams.platformDir);
+                Debug.LogError($"找不到 {hotFixDllManifestSavePath}，请先执行 BuildHybridclrAll 或 生成HotFixManifest");
+                return;
+            }
+
+            var serverPlatformDir = GetServerPlatformDir();
+            if (!Directory.Exists(serverPlatformDir))
+            {
+                Directory.CreateDirectory(serverPlatformDir);
             }
             Debug.Log("拷贝HotFixDll到HttpServer");
             if (Directory.Exists(serverHotFixDllPath))
@@ -188,16 +209,22 @@ namespace Assets.Editor.Build
             Directory.CreateDirectory(serverHotFixDllPath);
 
 
-            File.Copy(hotFixDllManifestSavePath, Path.Combine("../HttpServer", PlatformMappingService.GetPlatformPathSubFolder(), "hotFixDllManifest.json"), true);
+            File.Copy(hotFixDllManifestSavePath, Path.Combine(serverPlatformDir, "hotFixDllManifest.json"), true);
 
             foreach (var assembly in HybridCLRSettings.Instance.hotUpdateAssemblyDefinitions)
             {
                 var src = Path.Combine(hotUpdateDllPath, $"{assembly.name}.dll");
                 var tarName = $"{assembly.name}.dll.bytes";
 
+                if (!File.Exists(src))
+                {
+                    Debug.LogError($"找不到热更 DLL：{src}");
+                    continue;
+                }
+
                 File.Copy(src, Path.Combine(serverHotFixDllPath, tarName), true);
             }
-            Debug.Log("拷贝HotFixDll 和 Manifest End");
+            Debug.Log($"拷贝HotFixDll 和 Manifest End → {serverPlatformDir}");
         }
 
         /// <summary>

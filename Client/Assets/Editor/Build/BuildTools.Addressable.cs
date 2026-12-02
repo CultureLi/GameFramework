@@ -56,12 +56,15 @@ namespace Assets.Editor.Build
 			Debug.Log("Addressables CopyBundles Start ...");
 			try
 			{
-                if (!Directory.Exists(buildParams.platformDir))
+                // 用 PlatformMappingService 而不是 buildParams.platformDir：
+                // 单独点菜单时 buildParams 可能还是默认的 Android，跟当前激活平台对不上。
+                var serverDir = GetServerPlatformDir();
+                if (!Directory.Exists(serverDir))
                 {
-                    Directory.CreateDirectory(buildParams.platformDir);
+                    Directory.CreateDirectory(serverDir);
                 }
-                
-                var bundleDir = Path.Combine(buildParams.platformDir, "Bundles");
+
+                var bundleDir = Path.Combine(serverDir, "Bundles");
                 if (Directory.Exists(bundleDir))
                 {
                     Directory.Delete(bundleDir, true);
@@ -79,11 +82,11 @@ namespace Assets.Editor.Build
                 foreach (var file in files)
                 {
                     var name = Path.GetFileName(file);
-                    File.Copy(file, Path.Combine(buildParams.platformDir, name), true);
+                    File.Copy(file, Path.Combine(serverDir, name), true);
                 }
 
                 //FileUtil.CopyFileOrDirectory(Addressables.BuildPath, remoteBuildPath);
-                Debug.Log("Addressables CopyBundles Completed ...");
+                Debug.Log($"Addressables CopyBundles Completed：{files.Length} 个 catalog 文件，{Directory.GetFiles(bundleDir).Length} 个 bundle → {serverDir}");
 			}
 			catch (Exception e)
 			{

@@ -1,8 +1,10 @@
 ﻿using Framework;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
 
 namespace GameEntry.Stage
@@ -19,7 +21,20 @@ namespace GameEntry.Stage
         }
         protected override void OnEnter()
         {
-            CollectBundleInfo();
+            // 重入安全：OnEnter 每次都要重置可变状态，否则"重试"会把旧的
+            // 下载清单和体积累加两次。
+            _downloadLocations.Clear();
+            _totalSize = 0;
+
+            try
+            {
+                CollectBundleInfo();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+
             Debug.Log($"Need download bundle Size: {Utility.FormatByteSize(_totalSize)}");
             if (_totalSize > 0)
             {
@@ -42,14 +57,27 @@ namespace GameEntry.Stage
             }
             else
             {
+                GameEntryMgr.I.BundleDownloadSucceeded = true;
                 ChangeState<DownloadConfigDataStage>();
             }
         }
 
         IEnumerator DoTask()
         {
-            yield return DownloadBundles();
-            ChangeState<DownloadConfigDataStage>();
+            bool succeeded = false;
+            yield return DownloadBundles(result => succeeded = result);
+            GameEntryMgr.I.BundleDownloadSucceeded = succeeded;
+
+            if (succeeded)
+            {
+                ChangeState<DownloadConfigDataStage>();
+            }
+            else
+            {
+                StageErrorHelper.ShowRetrySkip("资源下载失败，请检查网络",
+                    onRetry: () => ChangeState<DownloadBundleStage>(),
+                    onSkip: () => ChangeState<DownloadConfigDataStage>());
+            }
         }
 
         void CollectBundleInfo()
@@ -81,9 +109,19 @@ namespace GameEntry.Stage
             }
         }
 
-        IEnumerator DownloadBundles()
+        IEnumerator DownloadBundles(Action<bool> completedCb)
         {
-            var downloadHandle = Addressables.DownloadDependenciesAsync(_downloadLocations, false);
+            AsyncOperationHandle downloadHandle;
+            try
+            {
+                downloadHandle = Addressables.DownloadDependenciesAsync(_downloadLocations, false);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+                completedCb?.Invoke(false);
+                yield break;
+            }
 
             yield return null;
 
@@ -107,8 +145,16 @@ namespace GameEntry.Stage
                 yield return null;
             }
 
+            // P0-5：下载完成后必须检查结果，失败不能当成成功继续往下走。
+            bool succeeded = downloadHandle.Status == AsyncOperationStatus.Succeeded;
+            if (!succeeded)
+            {
+                Debug.LogError($"bundle download failed: {downloadHandle.OperationException}");
+            }
+
             Addressables.Release(downloadHandle);
-            Debug.Log("All bundle download finished！");
+            Debug.Log($"All bundle download finished, succeeded={succeeded}");
+            completedCb?.Invoke(succeeded);
         }
 
         protected override void OnLeave()

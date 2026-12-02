@@ -35,7 +35,7 @@ namespace GameEntry
         /// </summary>
         void OnBtnLaunchServerClick()
         {
-            AppConfig.GetLoginServer(out var host, out var port);
+            AppInfo.GetLoginServer(out var host, out var port);
 
             if (IsServerRunning(host, port))
             {
@@ -88,12 +88,13 @@ namespace GameEntry
                 return false;
             }
 
+            // Server 已移到 E:\Work\MixedServer（与工程仓库同级）：
+            // 优先用相对工程位置推导，找不到再退回绝对路径。
             string batPath = Path.GetFullPath(
-                Path.Combine(Application.dataPath, "..", "..", "Server", "run.bat"));
+                Path.Combine(Application.dataPath, "..", "..", "..", "MixedServer", "Server", "run.bat"));
             if (!File.Exists(batPath))
             {
-                batPath = Path.GetFullPath(
-                    Path.Combine(Directory.GetCurrentDirectory(), "Server", "run.bat"));
+                batPath = Path.GetFullPath(@"E:\Work\MixedServer\Server\run.bat");
             }
 
             if (!File.Exists(batPath))

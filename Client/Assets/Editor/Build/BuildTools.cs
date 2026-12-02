@@ -10,17 +10,15 @@ namespace Assets.Editor.Build
     public class BuildParams
     {
         public string targetPlatform = "Android";
-        public string platformDir = Path.Combine("../HttpServer", "Android");
+        public string platformDir = Path.Combine(BuildTools.GetHttpServerRoot(), "Android");
         public bool buildAddressable = true;
         public bool buildHybridclr = true;
-        public string version = "0.0.1";
-        public string outputPath = $"../../Output/0.0.1/";
+        public string outputPath = "../../Output/";
         public void DebugInfo()
         {
             Debug.Log($"DebugInfo ------------- targetPlatform: {targetPlatform}\n " +
                 $"buildAddressable: {buildAddressable}\n" +
                 $"buildHybridclr: {buildHybridclr}\n" +
-                $"version: {version}\n" +
                 $"outputPath: {outputPath}\n"
                 );
         }
@@ -36,7 +34,7 @@ namespace Assets.Editor.Build
             Debug.Log("BuildByCommandLine Start ...");
             CollectBuildParams();
 
-            buildParams.platformDir = Path.Combine("../HttpServer", buildParams.targetPlatform);
+            buildParams.platformDir = Path.Combine(GetHttpServerRoot(), buildParams.targetPlatform);
 
             Init();
 
@@ -64,7 +62,10 @@ namespace Assets.Editor.Build
             {
                 Debug.Log("Jump Build Addressables");
             }
-            
+
+            // 版本号取 PlayerSettings.bundleVersion（在 Project Settings 里维护），
+            // 构建时生成 Resources/version.txt 并同步一份到 HttpServer。
+            GenerateVersionFile();
 
             BuildPlayer();
 
@@ -92,8 +93,7 @@ namespace Assets.Editor.Build
             }
             buildParams.buildAddressable = GetArgument<bool>(args, "-buildAddressable", true);
             buildParams.targetPlatform = GetArgument<string>(args, "-targetPlatform", "Android");
-            buildParams.version = GetArgument<string>(args, "-version", "0.0.1");
-            buildParams.outputPath = GetArgument<string>(args, "-outputPath", $"../../Output/{buildParams.version}/");
+            buildParams.outputPath = GetArgument<string>(args, "-outputPath", "../../Output/");
             buildParams.DebugInfo();
         }
 
@@ -128,7 +128,8 @@ namespace Assets.Editor.Build
                 EditorUserBuildSettings.SwitchActiveBuildTarget(group, platform);
                 Debug.Log($"Switch To {platform} Finished !!");
             }
-            PlayerSettings.bundleVersion = "1.2.3";
+            // 版本号不再由构建脚本写死：统一在 Project Settings > Player > Version 维护，
+            // 构建时 GenerateVersionFile() 从 PlayerSettings.bundleVersion 读取并生成 version.txt。
             LogTime("SwitchPlatform", st.ElapsedMilliseconds);
         }
 

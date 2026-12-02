@@ -42,7 +42,7 @@ namespace GameEntry
             _loginPending = true;
             _loginCallback = callback;
 
-            AppConfig.GetLoginServer(out var host, out var port);
+            AppInfo.GetLoginServer(out var host, out var port);
 
             FW.NetMgr.Create(host, port);
 

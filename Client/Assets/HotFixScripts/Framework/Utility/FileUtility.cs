@@ -123,5 +123,67 @@ namespace Framework
             }
             return bytes;
         }
+
+        /// <summary>
+        /// 原子写入文本：先写临时文件，成功后再替换最终文件。
+        /// 避免下载/序列化中途失败时把最终文件（manifest/catalog/hash 等）写坏一半，
+        /// 导致下次启动读到损坏数据。
+        /// </summary>
+        public static void WriteAllTextAtomic(string finalPath, string content)
+        {
+            var dir = Path.GetDirectoryName(finalPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            var tmpPath = finalPath + ".tmp";
+            try
+            {
+                File.WriteAllText(tmpPath, content);
+                if (File.Exists(finalPath))
+                {
+                    File.Delete(finalPath);
+                }
+                File.Move(tmpPath, finalPath);
+            }
+            finally
+            {
+                if (File.Exists(tmpPath))
+                {
+                    try { File.Delete(tmpPath); } catch (Exception e) { Debug.LogException(e); }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 原子写入字节：先写临时文件，成功后再替换最终文件。见 <see cref="WriteAllTextAtomic"/>。
+        /// </summary>
+        public static void WriteAllBytesAtomic(string finalPath, byte[] data)
+        {
+            var dir = Path.GetDirectoryName(finalPath);
+            if (!string.IsNullOrEmpty(dir) && !Directory.Exists(dir))
+            {
+                Directory.CreateDirectory(dir);
+            }
+
+            var tmpPath = finalPath + ".tmp";
+            try
+            {
+                File.WriteAllBytes(tmpPath, data);
+                if (File.Exists(finalPath))
+                {
+                    File.Delete(finalPath);
+                }
+                File.Move(tmpPath, finalPath);
+            }
+            finally
+            {
+                if (File.Exists(tmpPath))
+                {
+                    try { File.Delete(tmpPath); } catch (Exception e) { Debug.LogException(e); }
+                }
+            }
+        }
     }
 }

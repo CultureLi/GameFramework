@@ -6,6 +6,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.AddressableAssets.ResourceLocators;
+using UnityEngine.ResourceManagement.AsyncOperations;
 using UnityEngine.ResourceManagement.ResourceLocations;
 using UnityEngine.ResourceManagement.ResourceProviders;
 
@@ -41,8 +42,28 @@ namespace GameEntry.Stage
 
         IEnumerator DoTasks()
         {
-            LoadLocalHash();
-            yield return DownloadRemoteHash();
+            try
+            {
+                LoadLocalHash();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+
+            bool hashOk = false;
+            yield return DownloadRemoteHash(result => hashOk = result);
+
+            if (!hashOk)
+            {
+                // 远端 hash 下载失败，不能当成"没有更新"静默放过——否则永远不会
+                // 真正检查更新，也不会给用户任何提示。
+                StageErrorHelper.ShowRetrySkip("获取资源更新信息失败，请检查网络",
+                    onRetry: () => ChangeState<DownloadCatalogStage>(),
+                    onSkip: () => ChangeState<DownloadConfigDataStage>());
+                yield break;
+            }
+
             yield return ReloadCatalog();
         }
 
@@ -53,7 +74,7 @@ namespace GameEntry.Stage
             GameEntryMgr.I.LocalCatalogHash = localHash;
         }
 
-        IEnumerator DownloadRemoteHash()
+        IEnumerator DownloadRemoteHash(Action<bool> completedCb)
         {
             //请求远端hash
             yield return FW.ResMgr.DownloadRemoteFile(PathDefine.remoteCatalogHashUrl,
@@ -63,10 +84,12 @@ namespace GameEntry.Stage
                     {
                         Debug.Log($"Download CatalogHash Success");
                         GameEntryMgr.I.RemoteCatalogHash = handler.text;
+                        completedCb?.Invoke(true);
                     }
                     else
                     {
                         Debug.Log("Download CatalogHash Failed");
+                        completedCb?.Invoke(false);
                     }
                 });
         }
@@ -78,13 +101,43 @@ namespace GameEntry.Stage
             if (GameEntryMgr.I.IsCatalogHashChanged())
             {
                 Debug.Log("ReloadRemoteCatalog");
-                //加载远端catalog
-                yield return ReloadRemoteCatalog(PathDefine.remoteCatalogUrl, (catalog) =>
+
+                // 先把 catalog 的原始字节下载下来——不要再走“先 LoadContentCatalogAsync
+                // 拿到 locator 再 locator.ToString() 落盘”的老路子，ResourceLocationMap
+                // 没有重写 ToString()，写出来的是类型全名字符串，不是合法 JSON（P0-1）。
+                byte[] catalogBytes = null;
+                yield return FW.ResMgr.DownloadRemoteFile(PathDefine.remoteCatalogUrl, handler =>
                 {
-                    var remoteCatalog = catalog as ResourceLocationMap;
-                    File.WriteAllText(PathDefine.persistentCatalogPath, remoteCatalog.ToString());
-                    ChangeState<DownloadBundleStage>();
+                    if (handler != null)
+                    {
+                        catalogBytes = handler.data;
+                    }
                 });
+
+                if (catalogBytes == null)
+                {
+                    StageErrorHelper.ShowRetrySkip("下载资源目录失败，请检查网络",
+                        onRetry: () => ChangeState<DownloadCatalogStage>(),
+                        onSkip: () => ChangeState<DownloadConfigDataStage>());
+                    yield break;
+                }
+
+                FileUtility.WriteAllBytesAtomic(PathDefine.persistentCatalogPath, catalogBytes);
+
+                bool loaded = false;
+                // 从刚写盘的本地文件加载，不对 URL 再发一次请求，避免 catalog 被下两遍。
+                yield return TryLoadLocalCatalog(PathDefine.persistentCatalogPath, result => loaded = result);
+
+                if (loaded)
+                {
+                    ChangeState<DownloadBundleStage>();
+                }
+                else
+                {
+                    StageErrorHelper.ShowRetrySkip("解析资源目录失败，请检查网络",
+                        onRetry: () => ChangeState<DownloadCatalogStage>(),
+                        onSkip: () => ChangeState<DownloadConfigDataStage>());
+                }
             }
             else
             {
@@ -92,10 +145,22 @@ namespace GameEntry.Stage
                 if (File.Exists(PathDefine.persistentCatalogPath))
                 {
                     //加载本地catalog, 这里是沙盒目录中的
-                    yield return ReloadRemoteCatalog(PathDefine.persistentCatalogPath, (catalog) =>
+                    bool loaded = false;
+                    yield return TryLoadLocalCatalog(PathDefine.persistentCatalogPath, result => loaded = result);
+
+                    if (loaded)
                     {
                         ChangeState<DownloadConfigDataStage>();
-                    });
+                    }
+                    else
+                    {
+                        // 本地持久化 catalog 已经坏了（可能是这次修复上线前的旧版本
+                        // 写坏的），重试加载同一个坏文件没有意义——删掉自愈，
+                        // 直接回退到随包内容继续流程。
+                        Debug.LogWarning("[DownloadCatalogStage] 本地 catalog 校验失败，删除并回退随包内容");
+                        try { File.Delete(PathDefine.persistentCatalogPath); } catch (Exception e) { Debug.LogException(e); }
+                        ChangeState<DownloadConfigDataStage>();
+                    }
                 }
                 else
                 {
@@ -105,29 +170,37 @@ namespace GameEntry.Stage
         }
 
         /// <summary>
-        /// 加载远端Catalog
+        /// 从本地文件加载 catalog 并校验是否成功；只有校验通过才会真正切换
+        /// Addressables 的 resource locator（移除旧的、装上新的）——校验失败
+        /// 绝不碰现有 locator，保证旧资源始终可用（P0-1 的另一半）。
         /// </summary>
-        /// <param name="url"></param>
-        /// <returns></returns>
-        IEnumerator ReloadRemoteCatalog(string url, Action<IResourceLocator> completedCb = null)
+        IEnumerator TryLoadLocalCatalog(string localPath, Action<bool> completedCb)
         {
             var oldLocators = Addressables.ResourceLocators.ToList();
             IResourceLocator localLocator = oldLocators.Find(e => e is ResourceLocationMap);
 
-            var handle = Addressables.LoadContentCatalogAsync(url);
+            var handle = Addressables.LoadContentCatalogAsync(localPath);
             yield return handle;
-            var remoteLocator = handle.Result;
+
+            bool valid = handle.Status == AsyncOperationStatus.Succeeded && handle.Result != null;
+            IResourceLocator newLocator = valid ? handle.Result : null;
             handle.Release();
+
+            if (!valid)
+            {
+                completedCb?.Invoke(false);
+                yield break;
+            }
 
             foreach (var locator in oldLocators)
             {
                 Addressables.RemoveResourceLocator(locator);
             }
 
-            CollectRemoteResInfo(localLocator, remoteLocator);
+            CollectRemoteResInfo(localLocator, newLocator);
             FW.ResMgr.SetInternalIdTransform();
 
-            completedCb?.Invoke(remoteLocator);
+            completedCb?.Invoke(true);
         }
 
         void ModifyLocation(IResourceLocation location)

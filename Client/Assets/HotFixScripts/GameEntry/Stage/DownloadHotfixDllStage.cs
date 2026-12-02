@@ -21,7 +21,6 @@ namespace GameEntry.Stage
         HotFixDllManifest _localManifest;
         HotFixDllManifest _remoteManifest;
         string _remoteManifestJsonText;
-        ulong _totalSize;
 
         public DownloadHotfixDllStage(MonoBehaviour runner)
         {
@@ -39,11 +38,40 @@ namespace GameEntry.Stage
 
         IEnumerator DoHotFixTasks()
         {
-            LoadLocalManifest();
-            yield return DownloadRemoteManifest();
-            yield return DownloadHotFixDlls();
+            try
+            {
+                LoadLocalManifest();
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
 
-            ChangeState<DownloadCatalogStage>();
+            yield return DownloadRemoteManifest();
+
+            if (_remoteManifest == null)
+            {
+                // 远端 manifest 下载失败（重试用完），没法知道要不要更新代码，
+                // 不能静默往下走——必须让用户知道并决定重试还是跳过。
+                StageErrorHelper.ShowRetrySkip("获取热更清单失败，请检查网络",
+                    onRetry: () => ChangeState<DownloadHotfixDllStage>(),
+                    onSkip: () => ChangeState<DownloadCatalogStage>());
+                yield break;
+            }
+
+            bool allSucceeded = true;
+            yield return DownloadHotFixDlls(result => allSucceeded = result);
+
+            if (allSucceeded)
+            {
+                ChangeState<DownloadCatalogStage>();
+            }
+            else
+            {
+                StageErrorHelper.ShowRetrySkip("热更DLL下载失败，请检查网络",
+                    onRetry: () => ChangeState<DownloadHotfixDllStage>(),
+                    onSkip: () => ChangeState<DownloadCatalogStage>());
+            }
         }
 
         /// <summary>
@@ -129,131 +157,98 @@ namespace GameEntry.Stage
         }
 
         /// <summary>
-        /// 下载dll
+        /// 下载dll：每个 DLL 用 FW.ResMgr.DownloadAndVerifyToFile 下载到临时文件 +
+        /// 校验大小/哈希 + 原子改名，全部成功才算成功。任意一个失败都不会提交
+        /// manifest/NeedRestart（P0-2），避免下次启动把失败/半截的更新当成已完成。
         /// </summary>
-        /// <returns></returns>
-        IEnumerator DownloadHotFixDlls()
+        IEnumerator DownloadHotFixDlls(Action<bool> completedCb)
         {
             var needDownloadDlls = CollectNeedDownloadDlls();
             if (needDownloadDlls.Count == 0)
+            {
+                completedCb?.Invoke(true);
                 yield break;
-
-            CheckNeedRestart(needDownloadDlls);
+            }
 
             Debug.Log("download dlls start....");
-            var dir = Path.Combine(Application.persistentDataPath, "HotFixDll");
-            if (Directory.Exists(dir))
+            var dir = PathDefine.persistentHotFixPath;
+            if (!Directory.Exists(dir))
             {
                 Directory.CreateDirectory(dir);
             }
 
-            _totalSize = 0;
-
-            //请求头部信息，获取下载大小
-            /*foreach (var assembly in needDownloadDlls)
+            var results = new bool?[needDownloadDlls.Count];
+            for (int i = 0; i < needDownloadDlls.Count; i++)
             {
+                var index = i;
+                var assembly = needDownloadDlls[i];
                 var url = Path.Combine(PathDefine.remoteHotFixDllPath, $"{assembly.name}.dll.bytes");
-
-                UnityWebRequest headReq = UnityWebRequest.Head(url);
-                yield return headReq.SendWebRequest();
-
-                if (headReq.result == UnityWebRequest.Result.Success)
-                {
-                    string contentLength = headReq.GetResponseHeader("Content-Length");
-                    if (!string.IsNullOrEmpty(contentLength))
-                    {
-                        _totalSize += ulong.Parse(contentLength);
-                    }
-                }
-                else
-                {
-                    Debug.LogError($"request head failed: {url} - {headReq.error}");
-                }
-            }*/
-
-            Debug.Log($"need download dll total size: {_totalSize}");
-
-            List<UnityWebRequestAsyncOperation> reqOpeList = new List<UnityWebRequestAsyncOperation>();
-
-            // 下载文件
-            foreach (var assembly in needDownloadDlls)
-            {
-                var url = Path.Combine(PathDefine.remoteHotFixDllPath, $"{assembly.name}.dll.bytes");
-                var savePath = Path.Combine(Application.persistentDataPath, "HotFixDll", $"{assembly.name}.dll.bytes");
-                UnityWebRequest req = UnityWebRequest.Get(url);
+                var savePath = Path.Combine(dir, $"{assembly.name}.dll.bytes");
 
                 Debug.Log($"download dll {assembly.name}");
-                req.downloadHandler = new DownloadHandlerFile(savePath, append: false);
-                var ope = req.SendWebRequest();
-                reqOpeList.Add(ope);
+                _runner.StartCoroutine(FW.ResMgr.DownloadAndVerifyToFile(
+                    url, savePath, assembly.size, assembly.hash, -1,
+                    result => results[index] = result));
             }
 
-            bool UpdateProgress()
+            while (true)
             {
-                var isAllDone = true;
-                ulong downloadedSize = 0;
-                float downloadedProgress = 0;
-                foreach (var ope in reqOpeList)
+                var doneCount = 0;
+                var successCount = 0;
+                for (int i = 0; i < results.Length; i++)
                 {
-                    if (!ope.isDone)
+                    if (results[i].HasValue)
                     {
-                        isAllDone = false;
-                    }
-                    else
-                    {
-                        if (ope.webRequest.result != UnityWebRequest.Result.Success)
+                        doneCount++;
+                        if (results[i].Value)
                         {
-                            Debug.LogError($"download dll {ope.webRequest.uri} error: {ope.webRequest.error}");
-                        }
-                        else
-                        {
-                            Debug.Log($"download dll {ope.webRequest.uri} success");
+                            successCount++;
                         }
                     }
-                    downloadedProgress += ope.progress;
-                    downloadedSize += ope.webRequest.downloadedBytes;
                 }
-                /* float progress = _totalSize > 0 ? (float)downloadedSize / _totalSize : 0f;
-                 var progressEvent = LoadingProgressEvent.Create(progress, $"{Utility.FormatByteSize(downloadedSize)} / {Utility.FormatByteSize(_totalSize)}");*/
-                float progress = downloadedProgress / reqOpeList.Count;
+
+                var progress = (float)doneCount / results.Length;
                 var progressEvent = LoadingProgressEvent.Create(progress, $"{(progress * 100f):F1}%");
-                
                 FW.EventMgr.BroadcastAsync(progressEvent);
-                return isAllDone;
-            }
 
-            while (!UpdateProgress())
-            {
-                yield return null;
-            }
-
-            OverrideLocalManifest();
-        }
-
-        public void CheckNeedRestart(List<DllInfo> needDownloadList)
-        {
-            foreach (var dllInfo in _remoteManifest.item)
-            {
-                if (dllInfo.name == "GameEntry")
+                if (doneCount == results.Length)
                 {
-                    foreach (var depName in dllInfo.dependencies)
+                    bool allSucceeded = successCount == results.Length;
+                    if (allSucceeded)
                     {
-                        if (needDownloadList.Find(x => x.name == depName) != null)
-                        {
-                            GameEntryMgr.I.NeedRestart = true;
-                        }
+                        // NeedRestart 只在全部确认下载成功后才置位——避免用户选"跳过"
+                        // 之后还弹一次没意义的重启提示。
+                        CheckNeedRestart(needDownloadDlls);
+                        OverrideLocalManifest();
                     }
+                    completedCb?.Invoke(allSucceeded);
+                    yield break;
                 }
+
+                yield return null;
             }
         }
 
         /// <summary>
-        /// 覆盖本地manifest文件
+        /// 任何一个热更 DLL 变化都需要重启——它们都是 Launcher 一次性
+        /// Assembly.Load 的，进程内没法热替换，不止 GameEntry 的依赖需要检查。
+        /// </summary>
+        public void CheckNeedRestart(List<DllInfo> needDownloadList)
+        {
+            if (needDownloadList.Count > 0)
+            {
+                GameEntryMgr.I.NeedRestart = true;
+            }
+        }
+
+        /// <summary>
+        /// 覆盖本地manifest文件。buildGUID 戳由 Launcher.ClearPersistentCache 在
+        /// 每次启动时统一维护，这里不再写——否则只有发生过 DLL 热更的机器才会有该文件。
         /// </summary>
         public void OverrideLocalManifest()
         {
             Debug.Log("覆盖本地manifest文件");
-            File.WriteAllText(PathDefine.persistentHotFixManifestPath, _remoteManifestJsonText);
+            FileUtility.WriteAllTextAtomic(PathDefine.persistentHotFixManifestPath, _remoteManifestJsonText);
         }
 
     }

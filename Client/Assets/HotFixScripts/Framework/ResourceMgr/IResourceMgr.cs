@@ -34,6 +34,14 @@ namespace Framework
         //IEnumerator LoadLocalFileRelative(string relativePath, Action<DownloadHandler> completedCb);
         //IEnumerator LoadLocalFile(string[] searchPaths, Action<DownloadHandler> completedCb);
 
+        /// <summary>
+        /// 下载到 finalPath + ".part" 临时文件，校验通过（大小/哈希，任一传 -1/null 跳过
+        /// 对应校验）后原子改名到 finalPath；失败整次重试（不是断点续传），tryCount 次都
+        /// 失败则通过 completedCb(false) 通知，finalPath 保持不变（绝不会留下半截/损坏文件）。
+        /// </summary>
+        IEnumerator DownloadAndVerifyToFile(string url, string finalPath, long expectedSize, string expectedHashHex,
+            int hashTruncateToBytes, Action<bool> completedCb, int tryCount = 3, int timeout = 10);
+
         void ModifyBundleLocation(string internalId, string location);
         void SetInternalIdTransform(Func<IResourceLocation, string> fun = null);
 

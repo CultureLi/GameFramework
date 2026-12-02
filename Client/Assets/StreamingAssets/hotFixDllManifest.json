@@ -2,39 +2,48 @@
     "item": [
         {
             "name": "Framework",
-            "hash": "31996ff7e4450d22bb0d3a89b35a678f",
+            "hash": "ea8d5513d94766de1dfea96c08c9d715d24c3b4c8829fd2556a20b540b22caeb",
+            "size": 150528,
             "dependencies": []
         },
         {
             "name": "GameEntry",
-            "hash": "875f38d51ef47a99f556c180dfea38c9",
+            "hash": "8d27fbb95b68d46acef28ed41935311e8910c85d42d38c6d99435ad422d3ff33",
+            "size": 51712,
             "dependencies": [
-                "Framework"
+                "Framework",
+                "Protos"
             ]
         },
         {
             "name": "Config",
-            "hash": "fa1610eccece5309ec69fc7d0c14cb85",
+            "hash": "6de16882563c8c5dc64cd280943f571fb47a21c77578677bd2c75c1ba2ff98ae",
+            "size": 15360,
             "dependencies": [
                 "Framework"
             ]
         },
         {
             "name": "GameMain",
-            "hash": "7881ac96040d6efb12c0689c8bcd6a12",
+            "hash": "cc99a8ba52494ab3e00ed5129cd64b0e11f3820a38b768185bc949be6b6f4783",
+            "size": 142336,
             "dependencies": [
                 "Framework",
-                "GameEntry"
+                "Config",
+                "GameEntry",
+                "Protos"
             ]
         },
         {
             "name": "Protos",
-            "hash": "222e4f00a9b60ce1d89351f1eaefa0d9",
+            "hash": "e39a1c150991836327e18e6611c725e3d93b4dfdee2acf3f367391681949f650",
+            "size": 86016,
             "dependencies": []
         },
         {
             "name": "Test.Runtime",
-            "hash": "4bb2eff3d996597adeb7ee32f10f3ae5",
+            "hash": "c1052e23f63204465f9e1cb3c3da466037c07e0dd5e90e175056f30588fe83bf",
+            "size": 24576,
             "dependencies": [
                 "Framework",
                 "GameEntry",

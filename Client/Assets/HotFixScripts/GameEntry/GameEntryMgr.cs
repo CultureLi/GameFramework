@@ -17,7 +17,7 @@ namespace GameEntry
             I.Reset();
 
             FW.I.Initialize();
-            AppConfig.Initialize();
+            AppInfo.Initialize();
 
             //收集消息类型
             ProtoTypeHelper.CollectMsgType();
@@ -39,6 +39,9 @@ namespace GameEntry
             RemoteCatalogHash = string.Empty;
             LocalCatalogHash = string.Empty;
             AllLocations.Clear();
+            // 默认 true："没有 bundle 需要下载" 和 "下载成功" 语义上都算成功，
+            // 只有 DownloadBundleStage 确认下载失败时才会置 false。
+            BundleDownloadSucceeded = true;
         }
 
         internal Transform UIRoot
@@ -53,6 +56,9 @@ namespace GameEntry
         }
 
         internal bool NeedRestart { get; set; }
+        // DownloadBundleStage 写，EntranceEndStage 读：bundle 没全部下载成功就不能
+        // 提交 catalog hash（否则下次启动会以为资源已经是最新，但其实缺东西）。
+        internal bool BundleDownloadSucceeded { get; set; } = true;
         internal HashSet<IResourceLocation> AllLocations = new HashSet<IResourceLocation>();
 
         // catalogHash是否发生了变化，决定是否需要进行资源热更

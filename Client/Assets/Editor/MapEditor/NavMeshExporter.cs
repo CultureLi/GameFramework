@@ -45,12 +45,14 @@ namespace RecastNavigation
         }
 
         /// <summary>
-        /// 服务端导航数据：&lt;仓库根&gt;/Server/MapData/&lt;场景名&gt;/navmesh.rnav
+        /// 服务端导航数据：E:\Work\MixedServer\Server\MapData\&lt;场景名&gt;\navmesh.rnav
         /// </summary>
         public static string GetServerNavDataPath()
         {
-            string repoRoot = Path.GetFullPath(Path.Combine(Application.dataPath, "..", ".."));
-            return Path.Combine(repoRoot, "Server", "MapData", GetSceneName(), "navmesh.rnav");
+            // Server 已从工程仓库移到 E:\Work\MixedServer（与仓库同级）。
+            string mixedServerRoot = Path.GetFullPath(
+                Path.Combine(Application.dataPath, "..", "..", "..", "MixedServer"));
+            return Path.Combine(mixedServerRoot, "Server", "MapData", GetSceneName(), "navmesh.rnav");
         }
 
         /// <summary>
@@ -69,7 +71,7 @@ namespace RecastNavigation
 
         /// <summary>
         /// 给 MapEditor 窗口用的导出入口：
-        ///   服务端：&lt;仓库根&gt;/Server/MapData/&lt;场景名&gt;/navmesh.rnav
+        ///   服务端：E:\Work\MixedServer\Server\MapData\&lt;场景名&gt;\navmesh.rnav
         ///   客户端：Assets/AssetBundles/MapData/&lt;场景名&gt;/navmesh.bytes
         /// 只写这两处，不再保留旧路径副本。
         /// </summary>
