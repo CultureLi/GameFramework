@@ -21,24 +21,33 @@ namespace Assets.Editor.Build
         }
 
         /// <summary>
-        /// 热更资源在 HttpServer 下的平台目录：HttpServer/&lt;Platform&gt;。
+        /// 热更相关文件根目录：E:\Work\MixedServer\HttpServer\Hotupdate。
+        /// 客户端 PathDefine.remoteHotUpdateUrl 与之对应。
+        /// </summary>
+        public static string GetHotUpdateServerRoot()
+        {
+            return Path.Combine(GetHttpServerRoot(), "Hotupdate");
+        }
+
+        /// <summary>
+        /// 热更资源在 Hotupdate 下的平台目录：Hotupdate/&lt;Platform&gt;。
         /// 客户端 PathDefine.platformSubFolder 用的也是 PlatformMappingService，
         /// 两边必须一致（Android / Windows / iOS ...）。
         /// </summary>
         public static string GetServerPlatformDir()
         {
-            return Path.Combine(GetHttpServerRoot(), PlatformMappingService.GetPlatformPathSubFolder());
+            return Path.Combine(GetHotUpdateServerRoot(), PlatformMappingService.GetPlatformPathSubFolder());
         }
 
         /// <summary>
-        /// 把打包产出的所有热更相关文件一次性拷贝到 HttpServer/&lt;Platform&gt;：
+        /// 把打包产出的所有热更相关文件一次性拷贝到 HttpServer/Hotupdate/&lt;Platform&gt;：
         ///   HotFixDll/*.dll.bytes      热更 DLL
         ///   hotFixDllManifest.json     DLL 清单
         ///   Bundles/*.bundle           Addressables bundle
         ///   catalog.json / catalog.hash
         ///   version.txt                整包版本信息
-        /// Config 仍放在 HttpServer/Config（客户端 remoteConfigDataPath 就是
-        /// remoteUrl/Config，不按平台分），这里一起拷过去。
+        /// Config 放在 HttpServer/Hotupdate/Config（客户端 remoteConfigDataPath 就是
+        /// remoteHotUpdateUrl/Config，不按平台分），这里一起拷过去。
         /// </summary>
         [MenuItem("BuildTools/拷贝热更资源到HttpServer")]
         public static void CopyAllHotUpdateToServer()

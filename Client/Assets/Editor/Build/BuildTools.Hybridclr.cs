@@ -19,7 +19,7 @@ namespace Assets.Editor.Build
 
         static string hotFixDllManifestSavePath = Path.Combine(hotUpdateDllPath, "hotFixDllManifest.json");
 
-        static string serverHotFixDllPath = Path.Combine(GetHttpServerRoot(), PlatformMappingService.GetPlatformPathSubFolder(), "HotFixDll");
+        static string serverHotFixDllPath = Path.Combine(GetHotUpdateServerRoot(), PlatformMappingService.GetPlatformPathSubFolder(), "HotFixDll");
 
         /// <summary>
         /// 按当前激活的构建平台刷新各路径。静态字段只在类加载时算一次，

@@ -16,7 +16,7 @@ namespace Assets.Editor.Build
             Debug.Log("Config CopyConfigData Start ...");
             try
             {
-                var remoteConfigPath = Path.Combine(GetHttpServerRoot(), "Config");
+                var remoteConfigPath = Path.Combine(GetHotUpdateServerRoot(), "Config");
                 if (Directory.Exists(remoteConfigPath))
                 {
                     Directory.Delete(remoteConfigPath, true);

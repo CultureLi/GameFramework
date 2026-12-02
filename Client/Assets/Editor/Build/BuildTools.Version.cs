@@ -12,7 +12,7 @@ namespace Assets.Editor.Build
     {
         /// <summary>
         /// 生成整包版本文件：Resources/version.txt（JSON，VersionInfo），
-        /// 并同步一份到 HttpServer/&lt;Platform&gt;/version.txt 供客户端对比。
+        /// 并同步一份到 HttpServer/Hotupdate/&lt;Platform&gt;/version.txt 供客户端对比。
         /// 版本号直接取 Project Settings 里维护的 PlayerSettings.bundleVersion，
         /// 不需要在命令行再指定 -version。
         /// </summary>
@@ -46,7 +46,7 @@ namespace Assets.Editor.Build
         }
 
         /// <summary>
-        /// 把整包里的 Resources/version.txt 原样拷贝到 HttpServer/&lt;Platform&gt;/version.txt。
+        /// 把整包里的 Resources/version.txt 原样拷贝到 HttpServer/Hotupdate/&lt;Platform&gt;/version.txt。
         /// 注意是"拷贝"而不是"重新生成"：必须跟 APK 里那份 resVersion 完全一致，
         /// 重新生成会带新的时间戳。文件不存在时兜底生成一份。
         /// </summary>

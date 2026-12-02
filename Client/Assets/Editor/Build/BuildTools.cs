@@ -10,7 +10,7 @@ namespace Assets.Editor.Build
     public class BuildParams
     {
         public string targetPlatform = "Android";
-        public string platformDir = Path.Combine(BuildTools.GetHttpServerRoot(), "Android");
+        public string platformDir = Path.Combine(BuildTools.GetHotUpdateServerRoot(), "Android");
         public bool buildAddressable = true;
         public bool buildHybridclr = true;
         public string outputPath = "../../Output/";
@@ -34,7 +34,7 @@ namespace Assets.Editor.Build
             Debug.Log("BuildByCommandLine Start ...");
             CollectBuildParams();
 
-            buildParams.platformDir = Path.Combine(GetHttpServerRoot(), buildParams.targetPlatform);
+            buildParams.platformDir = Path.Combine(GetHotUpdateServerRoot(), buildParams.targetPlatform);
 
             Init();
 

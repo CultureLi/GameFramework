@@ -13,12 +13,34 @@ namespace GameEntry
     {
         public static string platformSubFolder = PlatformMappingService.GetPlatformPathSubFolder();
         public static string remoteUrl => AppInfo.GetResUpdateUrl();
-        public static readonly string remoteBundleUrl = Path.Combine(remoteUrl, platformSubFolder, "Bundles");
 
-        public static readonly string remoteCatalogUrl = Path.Combine(remoteUrl, platformSubFolder, "catalog.json");
-        public static readonly string remoteCatalogHashUrl = remoteCatalogUrl.Replace(".json", ".hash");
+        /// <summary>
+        /// URL 拼接必须用 '/'，不能用 Path.Combine（Windows 下会插入 '\'）。
+        /// </summary>
+        private static string UrlCombine(string baseUrl, params string[] parts)
+        {
+            var sb = new StringBuilder(baseUrl.TrimEnd('/'));
+            foreach (var part in parts)
+            {
+                if (string.IsNullOrEmpty(part))
+                    continue;
+                sb.Append('/').Append(part.Trim('/'));
+            }
+            return sb.ToString();
+        }
 
-        public static readonly string remoteVersionUrl = Path.Combine(remoteUrl, platformSubFolder, "version.txt");
+        // 所有热更资源统一放在 <remoteUrl>/Hotupdate 下（与 HttpServer/Hotupdate 对应）
+        public const string hotUpdateSubFolder = "Hotupdate";
+
+        // 远程 URL 用属性按需计算：避免在 AppInfo.Initialize 之前被访问时把空 base 缓存下来
+        public static string remoteHotUpdateUrl => UrlCombine(remoteUrl, hotUpdateSubFolder);
+
+        public static string remoteBundleUrl => UrlCombine(remoteHotUpdateUrl, platformSubFolder, "Bundles");
+
+        public static string remoteCatalogUrl => UrlCombine(remoteHotUpdateUrl, platformSubFolder, "catalog.json");
+        public static string remoteCatalogHashUrl => remoteCatalogUrl.Replace(".json", ".hash");
+
+        public static string remoteVersionUrl => UrlCombine(remoteHotUpdateUrl, platformSubFolder, "version.txt");
 
 
         //随安装包一起的原始catalog路径
@@ -30,9 +52,9 @@ namespace GameEntry
         public static readonly string persistentCatalogPath = Path.Combine(Application.persistentDataPath, "catalog.json");
         public static readonly string persistentCatalogHashPath = persistentCatalogPath.Replace(".json", ".hash");
 
-        public static readonly string remoteHotFixDllPath = Path.Combine(remoteUrl, platformSubFolder, "HotFixDll");
+        public static string remoteHotFixDllPath => UrlCombine(remoteHotUpdateUrl, platformSubFolder, "HotFixDll");
 
-        public static readonly string remoteHotFixDllManifest = Path.Combine(remoteUrl, platformSubFolder, "hotFixDllManifest.json");
+        public static string remoteHotFixDllManifest => UrlCombine(remoteHotUpdateUrl, platformSubFolder, "hotFixDllManifest.json");
 
         public static readonly string originHotFixDllManifest = Path.Combine(Application.streamingAssetsPath, "hotFixDllManifest.json");
 
@@ -47,7 +69,7 @@ namespace GameEntry
 
         public static readonly string persistentConfigDataPath = Path.Combine(Application.persistentDataPath, "Config");
 
-        public static readonly string remoteConfigDataPath = Path.Combine(remoteUrl, "Config");
+        public static string remoteConfigDataPath => UrlCombine(remoteHotUpdateUrl, "Config");
 
         public static readonly string originConfigDataPath = Path.Combine(Application.streamingAssetsPath, "Config");
 
